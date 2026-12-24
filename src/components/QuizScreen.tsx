@@ -192,10 +192,10 @@ export function QuizScreen({
 
               if (isLocked) {
                 if (isCorrectOpt) {
-                  cardClass = 'bg-success-container border-2 border-success';
+                  cardClass = 'bg-success-container border-2 border-success animate-correct-pop';
                   keyClass = 'bg-success text-on-success';
                 } else if (isPicked && !isCorrectOpt) {
-                  cardClass = 'bg-light-error-container border-2 border-light-error';
+                  cardClass = 'bg-light-error-container border-2 border-light-error animate-wrong-shake';
                   keyClass = 'bg-light-error text-light-on-error';
                 } else {
                   cardClass =
@@ -287,8 +287,8 @@ export function QuizScreen({
             role="status"
             className={`p-3.5 rounded border ${
               existingRecord.isCorrect
-                ? 'border-success bg-success-container text-on-success-container'
-                : 'border-light-error bg-light-error-container text-light-on-error-container'
+                ? 'border-success bg-success-container text-on-success-container animate-correct-pop'
+                : 'border-light-error bg-light-error-container text-light-on-error-container animate-wrong-shake'
             }`}
           >
             <p className="font-title text-title-md flex items-center gap-1.5">
@@ -314,7 +314,7 @@ export function QuizScreen({
       </div>
 
       {/* Action Footer */}
-      <footer className="px-4 sm:px-gutter-lg py-3 sm:py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-end gap-2">
+      <footer className="px-4 sm:px-gutter-lg py-3 sm:py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant flex flex-col gap-2">
         <button
           type="button"
           disabled={!isLocked && !canLock}
@@ -329,6 +329,11 @@ export function QuizScreen({
               : 'Lock Answer'}
           </span>
         </button>
+        {question.inputType === 'mcq' && (
+          <span className="hidden sm:block text-center font-mono text-mono-sm text-light-on-surface-variant">
+            {isLocked ? 'Press Enter to continue' : 'Shortcut: Keys A–D · Enter to lock'}
+          </span>
+        )}
       </footer>
     </article>
   );
@@ -369,9 +374,12 @@ export function QuizScreen({
             |
           </span>
           <div className="flex items-center gap-1 whitespace-nowrap">
-            <Flame className="w-4 h-4 text-warning" aria-hidden="true" />
+            <Flame
+              className={`w-4 h-4 text-warning ${currentStreak >= 2 ? 'animate-streak-pulse' : ''}`}
+              aria-hidden="true"
+            />
             <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
-              {currentStreak} STREAK
+              {currentStreak >= 3 ? `${currentStreak} ON FIRE` : `${currentStreak} STREAK`}
             </span>
           </div>
           <button

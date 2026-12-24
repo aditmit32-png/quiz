@@ -1,4 +1,4 @@
-import { Mail, Timer, Trophy, User } from 'lucide-react';
+import { Mail, Timer, User } from 'lucide-react';
 import type { AnswerRecord, PlayerSession, QuizQuestion, ScreenView } from '../types/quiz';
 
 interface TopBarProps {
@@ -134,14 +134,6 @@ export function TopBar({
         )}
 
         {/* Right Zone */}
-        {screen === 'welcome' && (
-          <div className="flex items-center gap-2 px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm whitespace-nowrap shrink-0">
-            <Trophy className="w-3.5 h-3.5 text-light-secondary" aria-hidden="true" />
-            <span className="hidden sm:inline">19 SEASONS ARCHIVE</span>
-            <span className="sm:hidden">2008–2026</span>
-          </div>
-        )}
-
         {screen === 'quiz' && (
           <div className="flex items-center gap-2 sm:gap-gutter-md shrink-0">
             <div
