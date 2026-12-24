@@ -45,7 +45,7 @@ function getTierCopy(
     return {
       headline: 'Early Exit',
       summary:
-        'You submitted before answering any questions. Start a fresh randomized 20-question run whenever you are ready.',
+        'You submitted before answering any questions. Start a fresh randomized run whenever you are ready.',
     };
   }
   const basis = answeredCount;
@@ -165,7 +165,7 @@ export function ScoreScreen({
               className="min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 whitespace-nowrap"
             >
               <RotateCcw className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Play Another 20-Question Run</span>
+              <span>Play Another Run</span>
             </button>
             <button
               type="button"

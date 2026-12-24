@@ -121,7 +121,7 @@ export function TopBar({
                 {answeredCount} / {total}
               </span>
             </div>
-            <div className="flex items-center gap-1" aria-label="20 question final summary">
+            <div className="flex items-center gap-1" aria-label={`${total} question final summary`}>
               {questions.map((q) => {
                 const record = answers[q.id];
                 let bgClass = 'bg-light-surface-container-high';

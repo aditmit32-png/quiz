@@ -91,42 +91,41 @@ export function WelcomeScreen({
                 Think You Actually Know the IPL?
               </h1>
               <p className="font-body text-body-md sm:text-body-lg text-white/90 max-w-xl text-pretty">
-                A balanced 20-question test built for every cricket fan—classic champions and
-                headline records, regular-fan memories, and a final tier of deep-cut stumper
-                questions. No hints, 25 seconds on the clock.
+                A crisp, quick-fire 10 to 15 question run mixing classic IPL memories, regular-fan
+                moments, and a handful of expert stumpers. No hints, 25 seconds on the clock.
               </p>
 
-              {/* Balanced Difficulty Strip */}
+              {/* Run Overview Strip */}
               <div className="pt-3 mt-1 border-t border-white/20 grid grid-cols-3 gap-3 sm:gap-gutter-lg">
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    6
+                    10–15
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Easy Warm-Ups
+                    Questions / Run
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    8
+                    25s
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Regular Fan
+                    Per Question
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    6
+                    3
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Expert Cuts
+                    Difficulty Tiers
                   </span>
                 </div>
               </div>
             </div>
           </article>
 
-          {/* Interactive Warm-Up Teaser (separate from the 20-question deck) */}
+          {/* Interactive Warm-Up Teaser (separate from the main deck) */}
           <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 sm:p-5 flex flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-mono-sm font-bold text-light-secondary uppercase tracking-wide">
@@ -228,7 +227,7 @@ export function WelcomeScreen({
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
                     <span className="font-mono text-mono-md text-light-on-surface tabular-nums block">
-                      8+
+                      40%+
                     </span>
                     <span className="font-label text-label-sm text-light-on-surface-variant">
                       Regular
@@ -236,7 +235,7 @@ export function WelcomeScreen({
                   </div>
                   <div className="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
                     <span className="font-mono text-mono-md text-warning tabular-nums block">
-                      13+
+                      65%+
                     </span>
                     <span className="font-label text-label-sm text-light-on-surface-variant">
                       Contender
@@ -244,7 +243,7 @@ export function WelcomeScreen({
                   </div>
                   <div className="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
                     <span className="font-mono text-mono-md text-success tabular-nums block">
-                      17+
+                      85%+
                     </span>
                     <span className="font-label text-label-sm text-light-on-surface-variant">
                       Archivist

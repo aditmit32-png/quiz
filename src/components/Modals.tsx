@@ -84,8 +84,8 @@ export function PlayerSessionModal({
 
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4" noValidate>
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Sign in with your email to save your 20-question score across seasons, or continue
-            playing immediately as a guest.
+            Sign in with your email to save your score across runs, or continue playing immediately
+            as a guest.
           </p>
 
           <label className="flex flex-col gap-1">

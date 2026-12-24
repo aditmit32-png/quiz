@@ -510,13 +510,37 @@ function fisherYatesShuffle<T>(items: T[]): T[] {
   return arr;
 }
 
+const RUN_LENGTH_CONFIG: Record<10 | 12 | 15, { easy: number; standard: number; expert: number }> = {
+  10: { easy: 3, standard: 4, expert: 3 },
+  12: { easy: 4, standard: 5, expert: 3 },
+  15: { easy: 4, standard: 6, expert: 5 },
+};
+
+// Weighted pool so most players get 10 or 12 questions, and occasionally 15
+const WEIGHTED_RUN_LENGTHS: Array<10 | 12 | 15> = [10, 10, 10, 12, 12, 12, 15];
+
 /**
- * Produces a randomized 20-question deck on every play:
- * 1) Shuffles question order so seasons and difficulties are mixed.
- * 2) Shuffles MCQ option order and updates `correctOption` to match the moved key.
+ * Produces a balanced randomized run of 10, 12, or 15 questions (mostly 10 or 12):
+ * 1) Draws proportionally from EASY, STANDARD, and EXPERT pools.
+ * 2) Shuffles question order so seasons and difficulties are completely mixed.
+ * 3) Shuffles MCQ option order and updates `correctOption` to match the moved key.
  */
 export function buildShuffledQuiz(): QuizQuestion[] {
-  const shuffledQuestions = fisherYatesShuffle(QUIZ_QUESTIONS);
+  const targetLength =
+    WEIGHTED_RUN_LENGTHS[Math.floor(Math.random() * WEIGHTED_RUN_LENGTHS.length)];
+  const quota = RUN_LENGTH_CONFIG[targetLength];
+
+  const easyPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EASY'));
+  const standardPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'STANDARD'));
+  const expertPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EXPERT'));
+
+  const selected = [
+    ...easyPool.slice(0, quota.easy),
+    ...standardPool.slice(0, quota.standard),
+    ...expertPool.slice(0, quota.expert),
+  ];
+
+  const shuffledQuestions = fisherYatesShuffle(selected);
 
   return shuffledQuestions.map((q) => {
     if (q.inputType !== 'mcq' || !q.options || !q.correctOption) {
