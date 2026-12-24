@@ -1,17 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { buildShuffledQuiz, QUIZ_TIME_SECONDS } from './data/questions';
-import { PlayerSessionModal, SaveScoreModal, ScoreboardPreviewModal } from './components/Modals';
+import { buildDailyQuiz, QUIZ_TIME_SECONDS } from './data/questions';
+import { PlayerSessionModal, ScoreboardPreviewModal } from './components/Modals';
 import { QuizScreen } from './components/QuizScreen';
 import { ScoreScreen } from './components/ScoreScreen';
 import { TopBar } from './components/TopBar';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import type {
-  AnswerRecord,
-  PlayerSession,
-  QuizQuestion,
-  SavedLeaderboardEntry,
-  ScreenView,
-} from './types/quiz';
+import type { AnswerRecord, PlayerSession, QuizQuestion, ScreenView } from './types/quiz';
 import {
   playCompleteSound,
   playCorrectSound,
@@ -20,10 +14,15 @@ import {
   playWrongSound,
 } from './utils/audio';
 import {
-  loadLeaderboard,
+  getISTDateKey,
+  getISTDayNumber,
+  loadDailyState,
+  saveDailyCompletion,
+  type DailyStreakState,
+} from './utils/daily';
+import {
   loadPlayerSession,
   loadSoundEnabled,
-  saveLeaderboardEntry,
   savePlayerSession,
   saveSoundEnabled,
 } from './utils/storage';
@@ -74,25 +73,44 @@ function computeCurrentStreak(
 }
 
 export default function App() {
+  const [dateKey, setDateKey] = useState<string>(() => getISTDateKey());
+  const [dayNumber, setDayNumber] = useState<number>(() => getISTDayNumber());
+  const [dailyState, setDailyState] = useState<DailyStreakState>(() => loadDailyState(getISTDateKey()));
+
   const [screen, setScreen] = useState<ScreenView>('welcome');
   const [player, setPlayer] = useState<PlayerSession>(() => loadPlayerSession());
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => loadSoundEnabled());
-  const [leaderboard, setLeaderboard] = useState<SavedLeaderboardEntry[]>(() => loadLeaderboard());
 
-  const [deck, setDeck] = useState<QuizQuestion[]>(() => buildShuffledQuiz());
+  const [deck, setDeck] = useState<QuizQuestion[]>(() => buildDailyQuiz(getISTDayNumber()));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, AnswerRecord>>({});
   const [secondsLeft, setSecondsLeft] = useState(QUIZ_TIME_SECONDS);
-  const [runId, setRunId] = useState(() => String(Date.now()));
-  const [savedRunId, setSavedRunId] = useState<string | null>(null);
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [summaryModalOpen, setSummaryModalOpen] = useState(false);
-  const [saveScoreModalOpen, setSaveScoreModalOpen] = useState(false);
+  const [submitModalOpen, setSubmitModalOpen] = useState(false);
 
   const questionStartRef = useRef<number>(Date.now());
   const currentQuestion = deck[currentIndex];
-  const isCurrentLocked = Boolean(answers[currentQuestion.id]);
+  const isCurrentLocked = Boolean(currentQuestion && answers[currentQuestion.id]);
+
+  // Auto-refresh cleanly if the user keeps the tab open across 12:00 AM IST
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const liveDateKey = getISTDateKey();
+      if (liveDateKey !== dateKey) {
+        const liveDayNumber = getISTDayNumber();
+        setDateKey(liveDateKey);
+        setDayNumber(liveDayNumber);
+        setDeck(buildDailyQuiz(liveDayNumber));
+        setDailyState(loadDailyState(liveDateKey));
+        setAnswers({});
+        setCurrentIndex(0);
+        setSecondsLeft(QUIZ_TIME_SECONDS);
+        setScreen('welcome');
+      }
+    }, 15000);
+    return () => window.clearInterval(id);
+  }, [dateKey]);
 
   const { liveScore, correctCount, answeredCount } = useMemo(() => {
     const list = Object.values(answers);
@@ -108,7 +126,29 @@ export default function App() {
     [deck, answers, currentIndex]
   );
 
-  const bestStreak = useMemo(() => computeBestStreak(deck, answers), [deck, answers]);
+  const bestQuestionStreak = useMemo(() => computeBestStreak(deck, answers), [deck, answers]);
+
+  const finalizeDailyRun = useCallback(
+    (finalAnswers: Record<number, AnswerRecord>) => {
+      const earned = deck.reduce((sum, q) => sum + (finalAnswers[q.id]?.pointsEarned ?? 0), 0);
+      const correct = deck.filter((q) => finalAnswers[q.id]?.isCorrect).length;
+      const saved = saveDailyCompletion({
+        dateKey,
+        dayNumber,
+        questionIds: deck.map((q) => q.id),
+        answers: finalAnswers,
+        correctCount: correct,
+        totalQuestions: deck.length,
+        totalPoints: earned,
+        bestStreak: computeBestStreak(deck, finalAnswers),
+        completedAt: new Date().toISOString(),
+      });
+      setDailyState(saved);
+      playCompleteSound(soundEnabled);
+      setScreen('score');
+    },
+    [deck, dateKey, dayNumber, soundEnabled]
+  );
 
   const lockAnswer = useCallback(
     (question: QuizQuestion, rawAnswer: string, timedOut = false) => {
@@ -140,9 +180,9 @@ export default function App() {
     [soundEnabled]
   );
 
-  // Per-question countdown timer (pauses while modal is open or after answer is locked)
+  // Per-question countdown timer (pauses while modal is open or after locking)
   useEffect(() => {
-    if (screen !== 'quiz' || isCurrentLocked || authModalOpen || summaryModalOpen) {
+    if (screen !== 'quiz' || isCurrentLocked || authModalOpen || submitModalOpen || !currentQuestion) {
       return;
     }
 
@@ -161,66 +201,36 @@ export default function App() {
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [screen, isCurrentLocked, currentQuestion, authModalOpen, summaryModalOpen, soundEnabled, lockAnswer]);
-
-  // Auto-save finished runs when signed in with email
-  useEffect(() => {
-    if (screen === 'score' && player.mode === 'email' && savedRunId !== runId && answeredCount > 0) {
-      const totalTime = Object.values(answers).reduce((s, r) => s + r.timeSpentSeconds, 0);
-      const entry: SavedLeaderboardEntry = {
-        id: runId,
-        displayName: player.displayName,
-        email: player.email,
-        correctCount,
-        answeredCount,
-        totalQuestions: deck.length,
-        totalPoints: liveScore,
-        accuracyPercent: answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0,
-        bestStreak,
-        avgTimeSeconds: Number((totalTime / Math.max(1, answeredCount)).toFixed(1)),
-        savedAt: new Date().toISOString(),
-      };
-      setLeaderboard(saveLeaderboardEntry(entry));
-      setSavedRunId(runId);
-    }
   }, [
     screen,
-    player,
-    savedRunId,
-    runId,
-    deck.length,
-    answers,
-    answeredCount,
-    correctCount,
-    liveScore,
-    bestStreak,
+    isCurrentLocked,
+    currentQuestion,
+    authModalOpen,
+    submitModalOpen,
+    soundEnabled,
+    lockAnswer,
   ]);
 
-  function resetQuizRun() {
-    setDeck(buildShuffledQuiz());
+  function handleStartDaily() {
+    if (dailyState.todayRecord) {
+      setAnswers(dailyState.todayRecord.answers);
+      setScreen('score');
+      return;
+    }
+    playSelectSound(soundEnabled);
+    setDeck(buildDailyQuiz(dayNumber));
     setAnswers({});
     setCurrentIndex(0);
     setSecondsLeft(QUIZ_TIME_SECONDS);
     questionStartRef.current = Date.now();
-    setRunId(String(Date.now()));
-    setSavedRunId(null);
     setScreen('quiz');
   }
 
-  function handleStartEmail(email: string, displayName: string) {
-    const next: PlayerSession = { mode: 'email', email, displayName };
-    setPlayer(next);
-    savePlayerSession(next);
-    playSelectSound(soundEnabled);
-    resetQuizRun();
-  }
-
-  function handleStartGuest() {
-    const next: PlayerSession = { mode: 'guest', email: '', displayName: 'Guest' };
-    setPlayer(next);
-    savePlayerSession(next);
-    playSelectSound(soundEnabled);
-    resetQuizRun();
+  function handleViewTodayResults() {
+    if (dailyState.todayRecord) {
+      setAnswers(dailyState.todayRecord.answers);
+      setScreen('score');
+    }
   }
 
   function handleUpdateEmail(email: string, displayName: string) {
@@ -250,42 +260,18 @@ export default function App() {
       questionStartRef.current = Date.now();
       return;
     }
-    playCompleteSound(soundEnabled);
-    setScreen('score');
+    finalizeDailyRun(answers);
   }
 
   function handleFinishEarly() {
-    playCompleteSound(soundEnabled);
-    setScreen('score');
-  }
-
-  function handleSaveScoreModalSubmit(email: string, displayName: string) {
-    const next: PlayerSession = { mode: 'email', email, displayName };
-    setPlayer(next);
-    savePlayerSession(next);
-
-    const totalTime = Object.values(answers).reduce((s, r) => s + r.timeSpentSeconds, 0);
-    const entry: SavedLeaderboardEntry = {
-      id: runId,
-      displayName,
-      email,
-      correctCount,
-      answeredCount,
-      totalQuestions: deck.length,
-      totalPoints: liveScore,
-      accuracyPercent: answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0,
-      bestStreak,
-      avgTimeSeconds: Number((totalTime / Math.max(1, answeredCount)).toFixed(1)),
-      savedAt: new Date().toISOString(),
-    };
-    setLeaderboard(saveLeaderboardEntry(entry));
-    setSavedRunId(runId);
+    finalizeDailyRun(answers);
   }
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <TopBar
         screen={screen}
+        dayNumber={dayNumber}
         questions={deck}
         currentIndex={currentIndex}
         answers={answers}
@@ -294,19 +280,22 @@ export default function App() {
         player={player}
         onLogoClick={() => setScreen('welcome')}
         onOpenAuth={() => setAuthModalOpen(true)}
-        onOpenSaveScore={() => setSaveScoreModalOpen(true)}
+        onOpenSaveScore={() => setScreen('score')}
       />
 
       {screen === 'welcome' && (
         <WelcomeScreen
-          initialPlayer={player}
-          savedRuns={leaderboard}
-          onStartEmail={handleStartEmail}
-          onStartGuest={handleStartGuest}
+          dayNumber={dayNumber}
+          dailyQuestions={deck}
+          dailyStreak={dailyState.currentStreak}
+          bestDailyStreak={dailyState.bestStreak}
+          todayRecord={dailyState.todayRecord}
+          onStartDaily={handleStartDaily}
+          onViewTodayResults={handleViewTodayResults}
         />
       )}
 
-      {screen === 'quiz' && (
+      {screen === 'quiz' && currentQuestion && (
         <QuizScreen
           questions={deck}
           currentIndex={currentIndex}
@@ -317,19 +306,17 @@ export default function App() {
           onToggleSound={handleToggleSound}
           onLockAnswer={(q, ans) => lockAnswer(q, ans, false)}
           onNextQuestion={handleNextQuestion}
-          onOpenSubmitConfirm={() => setSummaryModalOpen(true)}
+          onOpenSubmitConfirm={() => setSubmitModalOpen(true)}
         />
       )}
 
       {screen === 'score' && (
         <ScoreScreen
+          dayNumber={dayNumber}
           questions={deck}
-          answers={answers}
-          leaderboard={leaderboard}
-          bestStreak={bestStreak}
-          isSavedCurrentRun={savedRunId === runId}
-          onPlayAgain={resetQuizRun}
-          onOpenSaveScore={() => setSaveScoreModalOpen(true)}
+          answers={dailyState.todayRecord?.answers ?? answers}
+          dailyStreak={dailyState.currentStreak || (bestQuestionStreak > 0 ? 1 : 0)}
+          onGoHome={() => setScreen('welcome')}
         />
       )}
 
@@ -345,22 +332,13 @@ export default function App() {
       />
 
       <ScoreboardPreviewModal
-        open={summaryModalOpen}
+        open={submitModalOpen}
         answeredCount={answeredCount}
         correctCount={correctCount}
         totalQuestions={deck.length}
         totalPoints={liveScore}
-        onClose={() => setSummaryModalOpen(false)}
+        onClose={() => setSubmitModalOpen(false)}
         onFinishEarly={handleFinishEarly}
-      />
-
-      <SaveScoreModal
-        open={saveScoreModalOpen}
-        correctCount={correctCount}
-        totalQuestions={answeredCount > 0 ? answeredCount : deck.length}
-        player={player}
-        onClose={() => setSaveScoreModalOpen(false)}
-        onSaveScore={handleSaveScoreModalSubmit}
       />
     </div>
   );

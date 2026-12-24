@@ -3,6 +3,7 @@ import type { AnswerRecord, PlayerSession, QuizQuestion, ScreenView } from '../t
 
 interface TopBarProps {
   screen: ScreenView;
+  dayNumber: number;
   questions: QuizQuestion[];
   currentIndex: number;
   answers: Record<number, AnswerRecord>;
@@ -36,6 +37,7 @@ function CricketMark({ className = 'w-5 h-5' }: { className?: string }) {
 
 export function TopBar({
   screen,
+  dayNumber,
   questions,
   currentIndex,
   answers,
@@ -70,7 +72,7 @@ export function TopBar({
               CREASE &amp; CROWN
             </span>
             <span className="hidden sm:inline font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant whitespace-nowrap">
-              2008–2026
+              {screen === 'welcome' ? 'DAILY IPL' : `DAILY #${dayNumber}`}
             </span>
           </span>
         </button>
@@ -167,16 +169,10 @@ export function TopBar({
         )}
 
         {screen === 'score' && (
-          <button
-            type="button"
-            onClick={onOpenSaveScore}
-            className="inline-flex items-center gap-1.5 sm:gap-gutter-sm px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
-          >
-            <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="max-w-[160px] truncate">
-              {player.mode === 'email' ? `Saved · ${player.displayName}` : 'Guest · Save Score'}
-            </span>
-          </button>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm whitespace-nowrap shrink-0">
+            <Mail className="w-3.5 h-3.5 text-light-primary shrink-0 hidden" aria-hidden="true" />
+            <span>DAILY #{dayNumber} · 12 AM IST</span>
+          </div>
         )}
       </div>
 

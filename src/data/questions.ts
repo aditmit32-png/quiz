@@ -15,10 +15,17 @@ const IMG_YUZVENDRA_CHAHAL = '/src/assets/images/real/yuzvendra_chahal.jpg';
 
 const OPTION_KEYS: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
 
+/**
+ * 75-question verified IPL bank (2008–2026):
+ * - 30 EASY (2 per day)
+ * - 30 STANDARD (2 per day)
+ * - 15 EXPERT (1 per day)
+ * Gives 15 consecutive zero-repeat daily quizzes refreshing at 12:00 AM IST.
+ */
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  // ========================
-  // 6 EASY QUESTIONS (100 PTS)
-  // ========================
+  // =====================================
+  // EASY POOL (30 QUESTIONS · 100 PTS EACH)
+  // =====================================
   {
     id: 1,
     inputType: 'mcq',
@@ -38,8 +45,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Rajasthan Royals',
-    explanation:
-      'Led by Shane Warne, Rajasthan Royals defeated Chennai Super Kings by 3 wickets on the final ball of the 2008 Final.',
+    explanation: 'Led by Shane Warne, Rajasthan Royals beat CSK by 3 wickets on the final ball.',
   },
   {
     id: 2,
@@ -50,8 +56,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'IPL 2016 Orange Cap',
     difficulty: 'EASY',
     points: 100,
-    prompt:
-      'Who holds the record for the most runs in a single IPL season, scoring 973 runs in 2016?',
+    prompt: 'Who holds the record for the most runs in a single IPL season (973 runs in 2016)?',
     reviewTitle: 'Most Runs in One IPL Season (2016)',
     options: [
       { key: 'A', label: 'Virat Kohli' },
@@ -61,8 +66,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Virat Kohli',
-    explanation:
-      'Virat Kohli piled up 973 runs—including four centuries—in 16 matches for RCB during IPL 2016.',
+    explanation: 'Virat Kohli scored 973 runs with four centuries in 16 matches for RCB in 2016.',
   },
   {
     id: 3,
@@ -73,8 +77,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'RCB vs PWI · Bengaluru · 2013',
     difficulty: 'EASY',
     points: 100,
-    prompt:
-      'Who smashed the fastest century in IPL history off just 30 balls for RCB against Pune Warriors India in 2013?',
+    prompt: 'Who hit the fastest century in IPL history off just 30 balls in 2013?',
     reviewTitle: 'Fastest IPL Century (30 Balls, 2013)',
     options: [
       { key: 'A', label: 'Chris Gayle' },
@@ -84,8 +87,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Chris Gayle',
-    explanation:
-      'Chris Gayle reached 100 off 30 balls and finished on an unbeaten 175* off 66 deliveries, the highest individual score in IPL history.',
+    explanation: 'Chris Gayle reached 100 off 30 balls and finished 175* off 66 against Pune Warriors India.',
   },
   {
     id: 4,
@@ -96,8 +98,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'IPL 2023 Final · Ahmedabad',
     difficulty: 'EASY',
     points: 100,
-    prompt:
-      'Which franchise won IPL 2023 under MS Dhoni to draw level with Mumbai Indians on five titles?',
+    prompt: 'Which franchise won IPL 2023 under MS Dhoni to draw level on five titles?',
     reviewTitle: 'IPL 2023 Champions',
     options: [
       { key: 'A', label: 'Chennai Super Kings' },
@@ -107,8 +108,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Chennai Super Kings',
-    explanation:
-      'CSK chased a rain-revised target against Gujarat Titans on the final ball thanks to Ravindra Jadeja’s six and four.',
+    explanation: 'CSK beat Gujarat Titans on the final ball thanks to Ravindra Jadeja’s six and four.',
   },
   {
     id: 5,
@@ -119,8 +119,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'IPL 2024 Final · Chennai',
     difficulty: 'EASY',
     points: 100,
-    prompt:
-      'Which franchise won the IPL 2024 championship by defeating Sunrisers Hyderabad in the final?',
+    prompt: 'Which team won IPL 2024 by defeating Sunrisers Hyderabad in the final?',
     reviewTitle: 'IPL 2024 Champions',
     options: [
       { key: 'A', label: 'Kolkata Knight Riders' },
@@ -130,8 +129,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Kolkata Knight Riders',
-    explanation:
-      'KKR bowled SRH out for 113 and chased it down in 10.3 overs to lift their third IPL title.',
+    explanation: 'KKR bowled SRH out for 113 and chased it down in 10.3 overs to lift their third title.',
   },
   {
     id: 6,
@@ -142,8 +140,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'IPL 2025 Final',
     difficulty: 'EASY',
     points: 100,
-    prompt:
-      'Which team lifted their maiden IPL trophy in 2025 by beating Punjab Kings in the final?',
+    prompt: 'Which franchise won their maiden IPL trophy in 2025 by defeating Punjab Kings?',
     reviewTitle: 'IPL 2025 Champions',
     options: [
       { key: 'A', label: 'Royal Challengers Bengaluru' },
@@ -153,15 +150,518 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Royal Challengers Bengaluru',
-    explanation:
-      'RCB defended 190/9 to edge Punjab Kings by 6 runs, with Krunal Pandya earning Player of the Match (2/17).',
+    explanation: 'RCB defended 190/9 to edge Punjab Kings by 6 runs in the IPL 2025 Final.',
   },
-
-  // ============================
-  // 8 STANDARD QUESTIONS (125 PTS)
-  // ============================
   {
     id: 7,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2022,
+    matchContext: 'IPL 2022 Final · Ahmedabad',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which debut franchise won the IPL 2022 championship under Hardik Pandya?',
+    reviewTitle: 'IPL 2022 Champions',
+    options: [
+      { key: 'A', label: 'Gujarat Titans' },
+      { key: 'B', label: 'Lucknow Super Giants' },
+      { key: 'C', label: 'Rajasthan Royals' },
+      { key: 'D', label: 'Delhi Capitals' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Gujarat Titans',
+    explanation: 'Gujarat Titans defeated Rajasthan Royals by 7 wickets in their very first IPL season.',
+  },
+  {
+    id: 8,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2013,
+    matchContext: 'IPL 2013 Final · Kolkata',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who captained Mumbai Indians to their very first IPL title in 2013?',
+    reviewTitle: 'MI First Title Captain (2013)',
+    options: [
+      { key: 'A', label: 'Rohit Sharma' },
+      { key: 'B', label: 'Sachin Tendulkar' },
+      { key: 'C', label: 'Ricky Ponting' },
+      { key: 'D', label: 'Harbhajan Singh' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Rohit Sharma',
+    explanation: 'Rohit Sharma took over mid-season from Ricky Ponting and led MI to beat CSK by 23 runs.',
+  },
+  {
+    id: 9,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2010,
+    matchContext: 'IPL 2010 Final',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which team won their first IPL trophy in 2010 by beating Mumbai Indians by 22 runs?',
+    reviewTitle: 'IPL 2010 Champions',
+    options: [
+      { key: 'A', label: 'Chennai Super Kings' },
+      { key: 'B', label: 'Deccan Chargers' },
+      { key: 'C', label: 'Kolkata Knight Riders' },
+      { key: 'D', label: 'Rajasthan Royals' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Chennai Super Kings',
+    explanation: 'CSK won their maiden title in 2010 and successfully defended it in 2011.',
+  },
+  {
+    id: 10,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'IPL 2009 Final · Johannesburg',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which team won IPL 2009 (played in South Africa) under Adam Gilchrist?',
+    reviewTitle: 'IPL 2009 Champions',
+    options: [
+      { key: 'A', label: 'Deccan Chargers' },
+      { key: 'B', label: 'Royal Challengers Bangalore' },
+      { key: 'C', label: 'Delhi Daredevils' },
+      { key: 'D', label: 'Chennai Super Kings' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Deccan Chargers',
+    explanation: 'After finishing last in 2008, Deccan Chargers beat RCB by 6 runs in the 2009 final.',
+  },
+  {
+    id: 11,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2016,
+    matchContext: 'IPL 2016 Final · Bengaluru',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which team beat Royal Challengers Bangalore by 8 runs to win IPL 2016?',
+    reviewTitle: 'IPL 2016 Champions',
+    options: [
+      { key: 'A', label: 'Sunrisers Hyderabad' },
+      { key: 'B', label: 'Mumbai Indians' },
+      { key: 'C', label: 'Kolkata Knight Riders' },
+      { key: 'D', label: 'Gujarat Lions' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Sunrisers Hyderabad',
+    explanation: 'Captained by David Warner, SRH defended 208/7 at Chinnaswamy Stadium.',
+  },
+  {
+    id: 12,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2018,
+    matchContext: 'IPL 2018 Final · Mumbai',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which franchise returned from a two-year suspension to win IPL 2018?',
+    reviewTitle: 'IPL 2018 Champions',
+    options: [
+      { key: 'A', label: 'Chennai Super Kings' },
+      { key: 'B', label: 'Rajasthan Royals' },
+      { key: 'C', label: 'Sunrisers Hyderabad' },
+      { key: 'D', label: 'Mumbai Indians' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Chennai Super Kings',
+    explanation: 'CSK beat Sunrisers Hyderabad by 8 wickets on Shane Watson’s unbeaten century.',
+  },
+  {
+    id: 13,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2017,
+    matchContext: 'RCB vs KKR · April 23, 2017',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'What is the lowest team total in IPL history (recorded by RCB against KKR in 2017)?',
+    reviewTitle: 'Lowest Team Total in IPL History',
+    options: [
+      { key: 'A', label: '49 all out' },
+      { key: 'B', label: '58 all out' },
+      { key: 'C', label: '66 all out' },
+      { key: 'D', label: '42 all out' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '49 all out',
+    explanation: 'RCB were bowled out for 49 at Eden Gardens—no batter reached double figures.',
+  },
+  {
+    id: 14,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2020,
+    matchContext: 'IPL 2020 Final · Dubai',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which team won IPL 2020 in Dubai by defeating Delhi Capitals by 5 wickets?',
+    reviewTitle: 'IPL 2020 Champions',
+    options: [
+      { key: 'A', label: 'Mumbai Indians' },
+      { key: 'B', label: 'Chennai Super Kings' },
+      { key: 'C', label: 'Sunrisers Hyderabad' },
+      { key: 'D', label: 'Royal Challengers Bangalore' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Mumbai Indians',
+    explanation: 'Mumbai Indians won back-to-back titles in 2019 and 2020 for their fifth championship.',
+  },
+  {
+    id: 15,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2021,
+    matchContext: 'IPL 2021 Final · Dubai',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who beat Kolkata Knight Riders by 27 runs to win the IPL 2021 Final?',
+    reviewTitle: 'IPL 2021 Champions',
+    options: [
+      { key: 'A', label: 'Chennai Super Kings' },
+      { key: 'B', label: 'Delhi Capitals' },
+      { key: 'C', label: 'Royal Challengers Bangalore' },
+      { key: 'D', label: 'Mumbai Indians' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Chennai Super Kings',
+    explanation: 'CSK posted 192/3 and held KKR to 165/9 for their fourth IPL crown.',
+  },
+  {
+    id: 16,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2010,
+    matchContext: 'IPL 2010 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who became the first Indian player to win the IPL Orange Cap (618 runs in 2010)?',
+    reviewTitle: 'First Indian Orange Cap Winner (2010)',
+    options: [
+      { key: 'A', label: 'Sachin Tendulkar' },
+      { key: 'B', label: 'Suresh Raina' },
+      { key: 'C', label: 'Gautam Gambhir' },
+      { key: 'D', label: 'Virender Sehwag' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Sachin Tendulkar',
+    explanation: 'Sachin Tendulkar scored 618 runs for Mumbai Indians to win the 2010 Orange Cap.',
+  },
+  {
+    id: 17,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'IPL Orange Cap Record',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who has won the IPL Orange Cap the most times (three times: 2015, 2017, and 2019)?',
+    reviewTitle: 'Most IPL Orange Caps (3)',
+    options: [
+      { key: 'A', label: 'David Warner' },
+      { key: 'B', label: 'Virat Kohli' },
+      { key: 'C', label: 'Chris Gayle' },
+      { key: 'D', label: 'KL Rahul' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'David Warner',
+    explanation: 'David Warner captured three Orange Caps with Sunrisers Hyderabad (2015, 2017, 2019).',
+  },
+  {
+    id: 18,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2012,
+    matchContext: 'IPL 2012 Final · Chennai',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who captained Kolkata Knight Riders to their first IPL title in 2012 (and again in 2014)?',
+    reviewTitle: 'KKR Two-Time Winning Captain',
+    options: [
+      { key: 'A', label: 'Gautam Gambhir' },
+      { key: 'B', label: 'Sourav Ganguly' },
+      { key: 'C', label: 'Shreyas Iyer' },
+      { key: 'D', label: 'Dinesh Karthik' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Gautam Gambhir',
+    explanation: 'Gautam Gambhir led KKR to titles in both 2012 (vs CSK) and 2014 (vs KXIP).',
+  },
+  {
+    id: 19,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'IPL Opening Match · April 18, 2008',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which batter smashed 158* in the very first match of the IPL in 2008?',
+    reviewTitle: '158* in IPL Opening Match (2008)',
+    options: [
+      { key: 'A', label: 'Brendon McCullum' },
+      { key: 'B', label: 'Sourav Ganguly' },
+      { key: 'C', label: 'Chris Gayle' },
+      { key: 'D', label: 'Adam Gilchrist' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Brendon McCullum',
+    explanation: 'McCullum’s 158* off 73 balls for KKR against RCB launched the IPL in unforgettable style.',
+  },
+  {
+    id: 20,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'IPL 2023 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which Gujarat Titans opener won the IPL 2023 Orange Cap with 890 runs?',
+    reviewTitle: 'IPL 2023 Orange Cap (890 Runs)',
+    options: [
+      { key: 'A', label: 'Shubman Gill' },
+      { key: 'B', label: 'Faf du Plessis' },
+      { key: 'C', label: 'Devon Conway' },
+      { key: 'D', label: 'Virat Kohli' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Shubman Gill',
+    explanation: 'Shubman Gill hit three centuries on his way to 890 runs—second only to Kohli’s 973.',
+  },
+  {
+    id: 21,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2022,
+    matchContext: 'IPL 2022 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which Rajasthan Royals batter won the 2022 Orange Cap with 863 runs?',
+    reviewTitle: 'IPL 2022 Orange Cap (863 Runs)',
+    options: [
+      { key: 'A', label: 'Jos Buttler' },
+      { key: 'B', label: 'KL Rahul' },
+      { key: 'C', label: 'Quinton de Kock' },
+      { key: 'D', label: 'Sanju Samson' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Jos Buttler',
+    explanation: 'Jos Buttler hammered four centuries in 2022 to finish with 863 runs.',
+  },
+  {
+    id: 22,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2024,
+    matchContext: 'IPL 2024 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who won the IPL 2024 Orange Cap with 741 runs for Royal Challengers Bengaluru?',
+    reviewTitle: 'IPL 2024 Orange Cap (741 Runs)',
+    options: [
+      { key: 'A', label: 'Virat Kohli' },
+      { key: 'B', label: 'Ruturaj Gaikwad' },
+      { key: 'C', label: 'Travis Head' },
+      { key: 'D', label: 'Riyan Parag' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Virat Kohli',
+    explanation: 'Virat Kohli became the first Indian to win two IPL Orange Caps (2016 and 2024).',
+  },
+  {
+    id: 23,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2025,
+    matchContext: 'IPL 2025 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which Gujarat Titans left-hander won the IPL 2025 Orange Cap with 759 runs?',
+    reviewTitle: 'IPL 2025 Orange Cap (759 Runs)',
+    options: [
+      { key: 'A', label: 'Sai Sudharsan' },
+      { key: 'B', label: 'Shubman Gill' },
+      { key: 'C', label: 'Virat Kohli' },
+      { key: 'D', label: 'Suryakumar Yadav' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Sai Sudharsan',
+    explanation: 'Sai Sudharsan scored 759 runs in IPL 2025 to claim his maiden Orange Cap.',
+  },
+  {
+    id: 24,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2026,
+    matchContext: 'IPL 2026 Final · Ahmedabad',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which franchise defended their title to win IPL 2026 against Gujarat Titans?',
+    reviewTitle: 'IPL 2026 Champions',
+    options: [
+      { key: 'A', label: 'Royal Challengers Bengaluru' },
+      { key: 'B', label: 'Mumbai Indians' },
+      { key: 'C', label: 'Chennai Super Kings' },
+      { key: 'D', label: 'Kolkata Knight Riders' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Royal Challengers Bengaluru',
+    explanation: 'RCB beat Gujarat Titans by 5 wickets at Narendra Modi Stadium to win back-to-back titles.',
+  },
+  {
+    id: 25,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2011,
+    matchContext: 'IPL 2011 Purple Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which Mumbai Indians pacer won the IPL 2011 Purple Cap with 28 wickets?',
+    reviewTitle: 'IPL 2011 Purple Cap (28 Wickets)',
+    options: [
+      { key: 'A', label: 'Lasith Malinga' },
+      { key: 'B', label: 'Zaheer Khan' },
+      { key: 'C', label: 'Munaf Patel' },
+      { key: 'D', label: 'Dale Steyn' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Lasith Malinga',
+    explanation: 'Lasith Malinga dominated IPL 2011 with 28 yorker-filled wickets.',
+  },
+  {
+    id: 26,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2013,
+    matchContext: 'IPL Single-Season Wickets Record',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'What is the shared all-time record for the most wickets in a single IPL season?',
+    reviewTitle: 'Single-Season Wickets Record',
+    options: [
+      { key: 'A', label: '32 wickets' },
+      { key: 'B', label: '28 wickets' },
+      { key: 'C', label: '35 wickets' },
+      { key: 'D', label: '30 wickets' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '32 wickets',
+    explanation: 'Dwayne Bravo (2013) and Harshal Patel (2021) share the record with 32 wickets each.',
+  },
+  {
+    id: 27,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2015,
+    matchContext: 'IPL 2015 Final · Kolkata',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which team defeated Chennai Super Kings by 41 runs in the IPL 2015 Final?',
+    reviewTitle: 'IPL 2015 Champions',
+    options: [
+      { key: 'A', label: 'Mumbai Indians' },
+      { key: 'B', label: 'Royal Challengers Bangalore' },
+      { key: 'C', label: 'Kolkata Knight Riders' },
+      { key: 'D', label: 'Rajasthan Royals' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Mumbai Indians',
+    explanation: 'MI posted 202/5 at Eden Gardens and won their second title comfortably.',
+  },
+  {
+    id: 28,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'IPL 2019 Final · Hyderabad',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Who bowled the famous final over as Mumbai Indians beat CSK by 1 run in the 2019 Final?',
+    reviewTitle: '2019 Final Last-Over Bowler',
+    options: [
+      { key: 'A', label: 'Lasith Malinga' },
+      { key: 'B', label: 'Jasprit Bumrah' },
+      { key: 'C', label: 'Hardik Pandya' },
+      { key: 'D', label: 'Krunal Pandya' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Lasith Malinga',
+    explanation: 'Malinga trapped Shardul Thakur lbw off the last ball with CSK needing 2 to win.',
+  },
+  {
+    id: 29,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'IPL Franchise Home Grounds',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'What is the iconic home stadium of Mumbai Indians?',
+    reviewTitle: 'Mumbai Indians Home Stadium',
+    options: [
+      { key: 'A', label: 'Wankhede Stadium' },
+      { key: 'B', label: 'Eden Gardens' },
+      { key: 'C', label: 'M. A. Chidambaram Stadium' },
+      { key: 'D', label: 'M. Chinnaswamy Stadium' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Wankhede Stadium',
+    explanation: 'Wankhede Stadium in South Mumbai has been Mumbai Indians’ primary home fortress.',
+  },
+  {
+    id: 30,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2014,
+    matchContext: 'IPL 2014 Final · Bengaluru',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which franchise did Kolkata Knight Riders beat to win the IPL 2014 Final?',
+    reviewTitle: 'IPL 2014 Runners-Up',
+    options: [
+      { key: 'A', label: 'Kings XI Punjab' },
+      { key: 'B', label: 'Chennai Super Kings' },
+      { key: 'C', label: 'Mumbai Indians' },
+      { key: 'D', label: 'Sunrisers Hyderabad' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kings XI Punjab',
+    explanation: 'KKR chased down 200 with 3 balls left, powered by Manish Pandey’s 94 off 50.',
+  },
+
+  // =========================================
+  // STANDARD POOL (30 QUESTIONS · 125 PTS EACH)
+  // =========================================
+  {
+    id: 31,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -174,7 +674,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Anil Kumble (pictured) produced remarkable figures of 5/5 in Cape Town during IPL 2009. Which defending champion franchise did RCB bowl out for 58?',
+      'Anil Kumble (pictured) produced figures of 5/5 in Cape Town during IPL 2009. Which defending champion franchise did RCB bowl out for 58?',
     reviewTitle: 'Kumble 5/5 Opponent in Cape Town (2009)',
     options: [
       { key: 'A', label: 'Rajasthan Royals' },
@@ -184,11 +684,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Rajasthan Royals',
-    explanation:
-      'Defending 133/8, RCB dismantled reigning champions Rajasthan Royals for 58 in 15.1 overs as Kumble took 5/5.',
+    explanation: 'Defending 133/8, RCB bowled out Rajasthan Royals for 58 in 15.1 overs.',
   },
   {
-    id: 8,
+    id: 32,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -201,8 +700,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Mahela Jayawardene (pictured) captained one of the two expansion franchises introduced in the 2011 season. Which franchise did he lead?',
-    reviewTitle: 'Jayawardene 2011 Expansion Franchise',
+      'Mahela Jayawardene (pictured) captained one of the two expansion franchises introduced in 2011. Which franchise did he lead?',
+    reviewTitle: 'Jayawardene 2011 Expansion Team',
     options: [
       { key: 'A', label: 'Kochi Tuskers Kerala' },
       { key: 'B', label: 'Pune Warriors India' },
@@ -211,11 +710,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Kochi Tuskers Kerala',
-    explanation:
-      'Jayawardene led Kochi Tuskers Kerala in their only IPL campaign (2011), while Yuvraj Singh captained Pune Warriors India.',
+    explanation: 'Jayawardene led Kochi Tuskers Kerala in their sole IPL campaign (2011).',
   },
   {
-    id: 9,
+    id: 33,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2020-2026',
@@ -228,7 +726,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Yuzvendra Chahal (pictured) won the 2022 Purple Cap with 27 wickets for Rajasthan Royals. Against which team did he claim a famous hat-trick that season?',
+      'Yuzvendra Chahal (pictured) won the 2022 Purple Cap with 27 wickets for RR. Against which team did he take a hat-trick that season?',
     reviewTitle: 'Chahal 2022 Hat-Trick Opponent',
     options: [
       { key: 'A', label: 'Kolkata Knight Riders' },
@@ -238,11 +736,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Kolkata Knight Riders',
-    explanation:
-      'Chahal picked up four wickets—including a hat-trick (Shreyas Iyer, Shivam Mavi, Pat Cummins)—in the 17th over to flip the match for RR against KKR.',
+    explanation: 'Chahal took 4 wickets in the 17th over—including a hat-trick—to beat KKR by 7 runs.',
   },
   {
-    id: 10,
+    id: 34,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -255,7 +752,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Yusuf Pathan (pictured) blasted a 37-ball century for Rajasthan Royals against Mumbai Indians in 2010. At which Mumbai stadium did that match take place?',
+      'Yusuf Pathan (pictured) hit a 37-ball century for RR against MI in 2010. At which Mumbai stadium was it played?',
     reviewTitle: 'Venue of Yusuf Pathan 37-Ball Ton (2010)',
     options: [
       { key: 'A', label: 'Brabourne Stadium' },
@@ -265,11 +762,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Brabourne Stadium',
-    explanation:
-      'With Wankhede under renovation for the 2011 World Cup, MI hosted 2010 home games at Brabourne Stadium, where Pathan hit 100 off 37 in a 4-run defeat.',
+    explanation: 'MI played their 2010 home matches at Brabourne Stadium during Wankhede renovations.',
   },
   {
-    id: 11,
+    id: 35,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -277,12 +773,12 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     matchContext: 'IPL Hat-Trick Record',
     image: IMG_AMIT_MISHRA,
     imageAlt: 'Amit Mishra in India Test sweater and cap',
-    imageCaption: 'Amit Mishra — All-Time IPL Hat-Trick Leader',
+    imageCaption: 'Amit Mishra — IPL Hat-Trick Leader',
     imageKind: 'portrait',
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Amit Mishra (pictured) holds the unique IPL record for the most hat-tricks by any bowler. How many IPL hat-tricks did he take?',
+      'Amit Mishra (pictured) holds the IPL record for the most hat-tricks by a bowler. How many did he take?',
     reviewTitle: 'Amit Mishra Total IPL Hat-Tricks',
     options: [
       { key: 'A', label: '3 hat-tricks' },
@@ -292,11 +788,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: '3 hat-tricks',
-    explanation:
-      'Amit Mishra claimed three IPL hat-tricks: in 2008 (Delhi Daredevils), 2011 (Deccan Chargers), and 2013 (Sunrisers Hyderabad).',
+    explanation: 'Amit Mishra took hat-tricks in 2008, 2011, and 2013 for three different franchises.',
   },
   {
-    id: 12,
+    id: 36,
     inputType: 'fib',
     formatCategory: 'fib',
     era: '2020-2026',
@@ -305,16 +800,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Which KKR finisher smashed five consecutive sixes off Yash Dayal in the final over to pull off a stunning chase against Gujarat Titans in 2023?',
+      'Which KKR finisher smashed five consecutive sixes off Yash Dayal in the final over to beat Gujarat Titans in 2023?',
     reviewTitle: 'Rinku Singh 5 Sixes vs GT (2023)',
     acceptedAnswers: ['rinku singh', 'rinku'],
     correctDisplay: 'Rinku Singh',
     fibLabel: 'Batter Name',
-    explanation:
-      'Needing 28 runs from the final five deliveries, Rinku Singh cleared the boundary five times in a row to seal a 3-wicket win for KKR.',
+    explanation: 'Rinku Singh hit five straight sixes with 28 needed off 5 balls to stun GT.',
   },
   {
-    id: 13,
+    id: 37,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2020-2026',
@@ -323,7 +817,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Who holds the record for the fastest half-century in IPL history, reaching fifty in just 13 balls for Rajasthan Royals against KKR in 2023?',
+      'Who holds the record for the fastest fifty in IPL history (13 balls, for RR vs KKR in 2023)?',
     reviewTitle: 'Fastest IPL Fifty (13 Balls, 2023)',
     options: [
       { key: 'A', label: 'Yashasvi Jaiswal' },
@@ -333,11 +827,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Yashasvi Jaiswal',
-    explanation:
-      'Yashasvi Jaiswal broke the previous 14-ball mark held by KL Rahul and Pat Cummins, finishing 98* off 47 balls in a 9-wicket win.',
+    explanation: 'Jaiswal reached 50 in 13 deliveries and finished 98* off 47 balls.',
   },
   {
-    id: 14,
+    id: 38,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2014-2019',
@@ -346,7 +839,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'On his IPL debut for Mumbai Indians against SRH in 2019, Alzarri Joseph broke the all-time bowling record with 6/12. Whom did he bowl off his very first IPL delivery?',
+      'On debut for MI in 2019, Alzarri Joseph broke the all-time bowling record with 6/12. Whom did he bowl off his very first IPL ball?',
     reviewTitle: 'Alzarri Joseph First-Ball Wicket (2019)',
     options: [
       { key: 'A', label: 'David Warner' },
@@ -356,15 +849,477 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'David Warner',
-    explanation:
-      'David Warner dragged Joseph’s very first IPL ball onto his stumps, sparking a record-breaking 6/12 spell as SRH collapsed for 96.',
+    explanation: 'David Warner chopped Joseph’s very first IPL delivery onto his stumps.',
+  },
+  {
+    id: 39,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2020,
+    matchContext: 'RR vs KXIP · Sharjah · 2020',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Rahul Tewatia turned a chase upside down in Sharjah (2020) by hitting 5 sixes in one over off which bowler?',
+    reviewTitle: 'Tewatia 5 Sixes Bowler (2020)',
+    options: [
+      { key: 'A', label: 'Sheldon Cottrell' },
+      { key: 'B', label: 'Mohammed Shami' },
+      { key: 'C', label: 'Arshdeep Singh' },
+      { key: 'D', label: 'Ravi Bishnoi' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Sheldon Cottrell',
+    explanation: 'Tewatia hit five sixes in the 18th over off Cottrell as RR chased down 224.',
+  },
+  {
+    id: 40,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'IPL 2008 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the very first IPL Purple Cap in 2008 with 22 wickets for Rajasthan Royals?',
+    reviewTitle: 'Inaugural Purple Cap Winner (2008)',
+    options: [
+      { key: 'A', label: 'Sohail Tanvir' },
+      { key: 'B', label: 'Shane Warne' },
+      { key: 'C', label: 'Sreesanth' },
+      { key: 'D', label: 'Makhaya Ntini' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Sohail Tanvir',
+    explanation: 'Left-arm pacer Sohail Tanvir took 22 wickets in 11 matches, including 6/14 vs CSK.',
+  },
+  {
+    id: 41,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'IPL 2009 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the IPL 2009 Purple Cap with 23 wickets for Deccan Chargers?',
+    reviewTitle: 'IPL 2009 Purple Cap Winner',
+    options: [
+      { key: 'A', label: 'R. P. Singh' },
+      { key: 'B', label: 'Anil Kumble' },
+      { key: 'C', label: 'Ashish Nehra' },
+      { key: 'D', label: 'Lasith Malinga' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'R. P. Singh',
+    explanation: 'R. P. Singh took 23 wickets in 16 matches to spearhead Deccan Chargers’ title run.',
+  },
+  {
+    id: 42,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'IPL 2009 · Centurion',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who became the first Indian player to score an IPL century (114* for RCB in 2009)?',
+    reviewTitle: 'First Indian IPL Centurion (2009)',
+    options: [
+      { key: 'A', label: 'Manish Pandey' },
+      { key: 'B', label: 'Yusuf Pathan' },
+      { key: 'C', label: 'Virender Sehwag' },
+      { key: 'D', label: 'Suresh Raina' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Manish Pandey',
+    explanation: 'Manish Pandey struck 114* off 73 balls against Deccan Chargers in Centurion.',
+  },
+  {
+    id: 43,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'CSK vs KXIP · May 10, 2008',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who took the very first hat-trick in IPL history (for CSK against KXIP in 2008)?',
+    reviewTitle: 'First-Ever IPL Hat-Trick (2008)',
+    options: [
+      { key: 'A', label: 'Lakshmipathy Balaji' },
+      { key: 'B', label: 'Amit Mishra' },
+      { key: 'C', label: 'Makhaya Ntini' },
+      { key: 'D', label: 'Brett Lee' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Lakshmipathy Balaji',
+    explanation: 'Balaji dismissed Irfan Pathan, Piyush Chawla, and VRV Singh in consecutive balls.',
+  },
+  {
+    id: 44,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2017,
+    matchContext: 'IPL 2017 Final · Hyderabad',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who was Player of the Match in MI’s 1-run win over RPS in the IPL 2017 Final?',
+    reviewTitle: '2017 Final Player of the Match',
+    options: [
+      { key: 'A', label: 'Krunal Pandya' },
+      { key: 'B', label: 'Mitchell Johnson' },
+      { key: 'C', label: 'Jasprit Bumrah' },
+      { key: 'D', label: 'Rohit Sharma' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Krunal Pandya',
+    explanation: 'Krunal Pandya rescued MI with 47 off 38 balls to lift them to a defendable 129/8.',
+  },
+  {
+    id: 45,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2016,
+    matchContext: 'IPL 2016 Final · Bengaluru',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who was named Player of the Match in the IPL 2016 Final (SRH vs RCB)?',
+    reviewTitle: '2016 Final Player of the Match',
+    options: [
+      { key: 'A', label: 'Ben Cutting' },
+      { key: 'B', label: 'David Warner' },
+      { key: 'C', label: 'Bhuvneshwar Kumar' },
+      { key: 'D', label: 'Chris Gayle' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Ben Cutting',
+    explanation: 'Ben Cutting smashed 39* off 15 balls and took 2/35 in SRH’s 8-run win.',
+  },
+  {
+    id: 46,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2012,
+    matchContext: 'IPL 2012 Final · Chennai',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who scored a match-winning 89 off 48 balls for KKR in the IPL 2012 Final against CSK?',
+    reviewTitle: 'Manvinder Bisla 89 in 2012 Final',
+    options: [
+      { key: 'A', label: 'Manvinder Bisla' },
+      { key: 'B', label: 'Jacques Kallis' },
+      { key: 'C', label: 'Gautam Gambhir' },
+      { key: 'D', label: 'Yusuf Pathan' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Manvinder Bisla',
+    explanation: 'Replacing Brendon McCullum, Bisla hit 89 off 48 as KKR chased 191 at Chepauk.',
+  },
+  {
+    id: 47,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2017,
+    matchContext: 'IPL Purple Cap History',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which bowler won back-to-back IPL Purple Caps in 2016 and 2017?',
+    reviewTitle: 'Back-to-Back Purple Caps (2016–2017)',
+    options: [
+      { key: 'A', label: 'Bhuvneshwar Kumar' },
+      { key: 'B', label: 'Dwayne Bravo' },
+      { key: 'C', label: 'Jasprit Bumrah' },
+      { key: 'D', label: 'Rashid Khan' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Bhuvneshwar Kumar',
+    explanation: 'Bhuvneshwar Kumar took 23 wickets (2016) and 26 wickets (2017) for SRH.',
+  },
+  {
+    id: 48,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'IPL 2008 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which Kings XI Punjab batter won the inaugural IPL Orange Cap in 2008 with 616 runs?',
+    reviewTitle: 'Inaugural Orange Cap Winner (2008)',
+    options: [
+      { key: 'A', label: 'Shaun Marsh' },
+      { key: 'B', label: 'Gautam Gambhir' },
+      { key: 'C', label: 'Sanath Jayasuriya' },
+      { key: 'D', label: 'Shane Watson' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Shaun Marsh',
+    explanation: 'Australian left-hander Shaun Marsh scored 616 runs in just 11 matches.',
+  },
+  {
+    id: 49,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'IPL 2009 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the IPL 2009 Orange Cap with 572 runs for Chennai Super Kings?',
+    reviewTitle: 'IPL 2009 Orange Cap Winner',
+    options: [
+      { key: 'A', label: 'Matthew Hayden' },
+      { key: 'B', label: 'Adam Gilchrist' },
+      { key: 'C', label: 'AB de Villiers' },
+      { key: 'D', label: 'Suresh Raina' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Matthew Hayden',
+    explanation: 'Matthew Hayden smashed 572 runs in 12 games for CSK during the South Africa edition.',
+  },
+  {
+    id: 50,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2014,
+    matchContext: 'IPL 2014 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which KKR wicketkeeper-opener won the 2014 Orange Cap with 660 runs?',
+    reviewTitle: 'IPL 2014 Orange Cap Winner',
+    options: [
+      { key: 'A', label: 'Robin Uthappa' },
+      { key: 'B', label: 'Gautam Gambhir' },
+      { key: 'C', label: 'Glenn Maxwell' },
+      { key: 'D', label: 'Dwayne Smith' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Robin Uthappa',
+    explanation: 'Robin Uthappa hit a remarkable string of 40+ scores to power KKR’s 2014 title run.',
+  },
+  {
+    id: 51,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2018,
+    matchContext: 'IPL 2018 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the IPL 2018 Orange Cap with 735 runs for Sunrisers Hyderabad?',
+    reviewTitle: 'IPL 2018 Orange Cap Winner',
+    options: [
+      { key: 'A', label: 'Kane Williamson' },
+      { key: 'B', label: 'Rishabh Pant' },
+      { key: 'C', label: 'KL Rahul' },
+      { key: 'D', label: 'Ambati Rayudu' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kane Williamson',
+    explanation: 'Stepping in as SRH captain, Kane Williamson scored 735 runs with eight fifties.',
+  },
+  {
+    id: 52,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2021,
+    matchContext: 'IPL 2021 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which CSK opener won the 2021 Orange Cap with 635 runs?',
+    reviewTitle: 'IPL 2021 Orange Cap Winner',
+    options: [
+      { key: 'A', label: 'Ruturaj Gaikwad' },
+      { key: 'B', label: 'Faf du Plessis' },
+      { key: 'C', label: 'KL Rahul' },
+      { key: 'D', label: 'Shikhar Dhawan' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Ruturaj Gaikwad',
+    explanation: 'Gaikwad edged teammate Faf du Plessis (633) by just 2 runs to take the 2021 Orange Cap.',
+  },
+  {
+    id: 53,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2020,
+    matchContext: 'IPL 2020 Orange Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the IPL 2020 Orange Cap with 670 runs for Kings XI Punjab?',
+    reviewTitle: 'IPL 2020 Orange Cap Winner',
+    options: [
+      { key: 'A', label: 'KL Rahul' },
+      { key: 'B', label: 'Shikhar Dhawan' },
+      { key: 'C', label: 'David Warner' },
+      { key: 'D', label: 'Ishan Kishan' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'KL Rahul',
+    explanation: 'KL Rahul scored 670 runs, including 132* against RCB, during the 2020 season.',
+  },
+  {
+    id: 54,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'IPL 2019 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which CSK leg-spinner won the IPL 2019 Purple Cap with 26 wickets?',
+    reviewTitle: 'IPL 2019 Purple Cap Winner',
+    options: [
+      { key: 'A', label: 'Imran Tahir' },
+      { key: 'B', label: 'Kagiso Rabada' },
+      { key: 'C', label: 'Deepak Chahar' },
+      { key: 'D', label: 'Jasprit Bumrah' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Imran Tahir',
+    explanation: 'At age 40, Imran Tahir took 26 wickets in 17 matches for CSK.',
+  },
+  {
+    id: 55,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'IPL 2023 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who won the IPL 2023 Purple Cap with 28 wickets for Gujarat Titans?',
+    reviewTitle: 'IPL 2023 Purple Cap Winner',
+    options: [
+      { key: 'A', label: 'Mohammed Shami' },
+      { key: 'B', label: 'Rashid Khan' },
+      { key: 'C', label: 'Mohit Sharma' },
+      { key: 'D', label: 'Piyush Chawla' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Mohammed Shami',
+    explanation: 'Mohammed Shami finished one wicket ahead of teammates Mohit Sharma and Rashid Khan (27 each).',
+  },
+  {
+    id: 56,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2024,
+    matchContext: 'IPL 2024 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which Punjab Kings pacer won the 2024 Purple Cap with 24 wickets?',
+    reviewTitle: 'IPL 2024 Purple Cap Winner',
+    options: [
+      { key: 'A', label: 'Harshal Patel' },
+      { key: 'B', label: 'Jasprit Bumrah' },
+      { key: 'C', label: 'Varun Chakravarthy' },
+      { key: 'D', label: 'T. Natarajan' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Harshal Patel',
+    explanation: 'Harshal Patel claimed his second Purple Cap (after 2021 with RCB) taking 24 wickets.',
+  },
+  {
+    id: 57,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2025,
+    matchContext: 'IPL 2025 Purple Cap',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which Gujarat Titans fast bowler won the IPL 2025 Purple Cap with 25 wickets?',
+    reviewTitle: 'IPL 2025 Purple Cap Winner',
+    options: [
+      { key: 'A', label: 'Prasidh Krishna' },
+      { key: 'B', label: 'Mohammed Siraj' },
+      { key: 'C', label: 'Arshdeep Singh' },
+      { key: 'D', label: 'Josh Hazlewood' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Prasidh Krishna',
+    explanation: 'Prasidh Krishna led the 2025 wicket charts with 25 scalps for Gujarat Titans.',
+  },
+  {
+    id: 58,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'Deccan Chargers vs Mumbai Indians · 2009',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Which Indian batter took a surprise IPL hat-trick for Deccan Chargers against Mumbai Indians in 2009?',
+    reviewTitle: 'Rohit Sharma 2009 Hat-Trick',
+    options: [
+      { key: 'A', label: 'Rohit Sharma' },
+      { key: 'B', label: 'Yuvraj Singh' },
+      { key: 'C', label: 'Suresh Raina' },
+      { key: 'D', label: 'Virender Sehwag' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Rohit Sharma',
+    explanation: 'Part-time off-spinner Rohit Sharma took 4/6, dismissing Abhishek Nayar, Harbhajan Singh, and JP Duminy.',
+  },
+  {
+    id: 59,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2025,
+    matchContext: 'PBKS vs KKR · Mullanpur · April 15, 2025',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'In April 2025, PBKS broke the record for the lowest total defended in IPL history (111). Whom did they bowl out for 95?',
+    reviewTitle: 'PBKS 111 Defense Opponent (2025)',
+    options: [
+      { key: 'A', label: 'Kolkata Knight Riders' },
+      { key: 'B', label: 'Chennai Super Kings' },
+      { key: 'C', label: 'Rajasthan Royals' },
+      { key: 'D', label: 'Sunrisers Hyderabad' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kolkata Knight Riders',
+    explanation: 'Yuzvendra Chahal (4/28) and Marco Jansen (3/17) bowled KKR out for 95 to break CSK’s 2009 record.',
+  },
+  {
+    id: 60,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2024,
+    matchContext: 'IPL 2024 Final · Chennai',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt: 'Who was named Player of the Match in KKR’s 8-wicket victory over SRH in the IPL 2024 Final?',
+    reviewTitle: '2024 Final Player of the Match',
+    options: [
+      { key: 'A', label: 'Mitchell Starc' },
+      { key: 'B', label: 'Sunil Narine' },
+      { key: 'C', label: 'Andre Russell' },
+      { key: 'D', label: 'Venkatesh Iyer' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Mitchell Starc',
+    explanation: 'Mitchell Starc produced a devastating opening spell of 2/14 in 3 overs.',
   },
 
-  // ==========================
-  // 6 EXPERT QUESTIONS (150 PTS)
-  // ==========================
+  // ======================================
+  // EXPERT POOL (15 QUESTIONS · 150 PTS EACH)
+  // ======================================
   {
-    id: 15,
+    id: 61,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -377,7 +1332,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Pictured here is the first overseas bowler to take an IPL hat-trick, achieved across two spells for CSK against KKR on May 18, 2008. Who was the first victim of that split hat-trick?',
+      'Pictured here is the first overseas bowler to take an IPL hat-trick, achieved across two spells for CSK vs KKR in 2008. Who was the first victim of that split hat-trick?',
     reviewTitle: 'Ntini Split Hat-Trick First Victim (2008)',
     options: [
       { key: 'A', label: 'Sourav Ganguly' },
@@ -387,11 +1342,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Sourav Ganguly',
-    explanation:
-      'Ntini bowled Sourav Ganguly on the final ball of the 5th over, then returned in the 17th over to dismiss Debabrata Das and David Hussey off consecutive balls.',
+    explanation: 'Ntini bowled Ganguly on the last ball of over 5, then removed Debabrata Das and David Hussey in over 17.',
   },
   {
-    id: 16,
+    id: 62,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2020-2026',
@@ -404,7 +1358,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'On October 18, 2020, this venue hosted the IPL’s first-ever Double Super Over after MI and KXIP tied at 176/6. Which pair of KXIP batters chased down 12 in the second Super Over off Trent Boult?',
+      'On October 18, 2020, this venue hosted the IPL’s first Double Super Over (MI vs KXIP). Which KXIP pair chased down 12 in the second Super Over off Trent Boult?',
     reviewTitle: '2020 Double Super Over Batters (Dubai)',
     options: [
       { key: 'A', label: 'Chris Gayle & Mayank Agarwal' },
@@ -414,11 +1368,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Chris Gayle & Mayank Agarwal',
-    explanation:
-      'With KL Rahul and Nicholas Pooran ineligible after batting in the first Super Over, Gayle smashed ball one for six before Mayank Agarwal struck consecutive fours.',
+    explanation: 'Gayle hit ball one for six before Mayank Agarwal hit consecutive fours to seal victory.',
   },
   {
-    id: 17,
+    id: 63,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2008-2013',
@@ -427,7 +1380,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Which uncapped Goa opener partnered Graeme Smith at the top for Rajasthan Royals in 2008, scoring 311 runs during their inaugural title run?',
+      'Which uncapped Goa opener partnered Graeme Smith for Rajasthan Royals in 2008, scoring 311 runs in their title run?',
     reviewTitle: 'Swapnil Asnodkar Debut Season (2008)',
     options: [
       { key: 'A', label: 'Swapnil Asnodkar' },
@@ -437,11 +1390,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Swapnil Asnodkar',
-    explanation:
-      'Hand-picked by Shane Warne, Swapnil Asnodkar scored 311 runs in 9 innings at a strike rate above 133, giving RR brisk starts alongside Graeme Smith.',
+    explanation: 'Asnodkar struck 311 runs in 9 innings at a strike rate above 133 for RR.',
   },
   {
-    id: 18,
+    id: 64,
     inputType: 'fib',
     formatCategory: 'fib',
     era: '2008-2013',
@@ -450,16 +1402,15 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Who became the first Indian spinner to win the IPL Purple Cap, taking 21 wickets for Deccan Chargers in the 2010 season?',
+      'Who became the first Indian spinner to win the IPL Purple Cap (21 wickets for Deccan Chargers in 2010)?',
     reviewTitle: 'First Indian Spinner Purple Cap (2010)',
     acceptedAnswers: ['pragyan ojha', 'ojha'],
     correctDisplay: 'Pragyan Ojha',
     fibLabel: 'Bowler Name',
-    explanation:
-      'Left-arm orthodox spinner Pragyan Ojha claimed 21 wickets in 16 matches for Deccan Chargers in 2010.',
+    explanation: 'Left-arm spinner Pragyan Ojha took 21 wickets in 16 matches in 2010.',
   },
   {
-    id: 19,
+    id: 65,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2014-2019',
@@ -468,7 +1419,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Pravin Tambe completed an extraordinary IPL hat-trick in just two legal deliveries for RR against KKR at Ahmedabad in 2014. Who was the first batter dismissed (stumped off a wide)?',
+      'Pravin Tambe completed an IPL hat-trick in just two legal balls for RR vs KKR in 2014. Who was the first batter dismissed (stumped off a wide)?',
     reviewTitle: 'Pravin Tambe 2-Legal-Ball Hat-Trick (2014)',
     options: [
       { key: 'A', label: 'Manish Pandey' },
@@ -478,11 +1429,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     ],
     correctOption: 'A',
     correctDisplay: 'Manish Pandey',
-    explanation:
-      'Manish Pandey was stumped by Sanju Samson off a wide googly; Tambe then dismissed Yusuf Pathan caught-and-bowled and Ryan ten Doeschate lbw on the next two legal balls.',
+    explanation: 'Manish Pandey was stumped off a wide googly, followed by Yusuf Pathan and Ryan ten Doeschate.',
   },
   {
-    id: 20,
+    id: 66,
     inputType: 'fib',
     formatCategory: 'fib',
     era: '2014-2019',
@@ -491,64 +1441,272 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Who became the first player to win three consecutive IPL titles with three different franchises: SRH (2016), MI (2017), and CSK (2018)?',
+      'Who was the first player to win three consecutive IPL titles with three franchises: SRH (2016), MI (2017), and CSK (2018)?',
     reviewTitle: 'Three Straight Titles, Three Teams (2016–2018)',
     acceptedAnswers: ['karn sharma', 'karan sharma'],
     correctDisplay: 'Karn Sharma',
     fibLabel: 'Player Name',
-    explanation:
-      'Leg-spinner Karn Sharma lifted the trophy with Sunrisers Hyderabad in 2016, Mumbai Indians in 2017, and Chennai Super Kings in 2018.',
+    explanation: 'Leg-spinner Karn Sharma lifted trophies with SRH, MI, and CSK in successive seasons.',
+  },
+  {
+    id: 67,
+    inputType: 'fib',
+    formatCategory: 'fib',
+    era: '2008-2013',
+    season: 2011,
+    matchContext: 'KXIP vs CSK · Mohali · April 13, 2011',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'Which uncapped KXIP opener blasted 120* off 63 balls chasing 189 against CSK at Mohali in 2011?',
+    reviewTitle: 'Paul Valthaty 120* vs CSK (2011)',
+    acceptedAnswers: ['paul valthaty', 'valthaty'],
+    correctDisplay: 'Paul Valthaty',
+    fibLabel: 'Batter Name',
+    explanation: 'Paul Valthaty struck 19 fours and 2 sixes to stun reigning champions CSK.',
+  },
+  {
+    id: 68,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'KKR vs RR · Cape Town · April 23, 2009',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'In the first-ever Super Over in IPL history (KKR vs RR, 2009), which teenage left-arm pacer defended 15 runs for RR?',
+    reviewTitle: 'First IPL Super Over Bowler (2009)',
+    options: [
+      { key: 'A', label: 'Kamran Khan' },
+      { key: 'B', label: 'Amit Singh' },
+      { key: 'C', label: 'Munaf Patel' },
+      { key: 'D', label: 'Siddharth Trivedi' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kamran Khan',
+    explanation: 'Eighteen-year-old Kamran Khan dismissed Chris Gayle in the Super Over to seal the win.',
+  },
+  {
+    id: 69,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2016,
+    matchContext: 'RPS vs SRH · Visakhapatnam · May 10, 2016',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'Adam Zampa took 6/19 for Rising Pune Supergiants against SRH in 2016 yet still lost. By how many runs did SRH win?',
+    reviewTitle: 'SRH Margin Despite Zampa 6/19 (2016)',
+    options: [
+      { key: 'A', label: '4 runs' },
+      { key: 'B', label: '1 run' },
+      { key: 'C', label: '7 runs' },
+      { key: 'D', label: '11 runs' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '4 runs',
+    explanation: 'Ashish Nehra defended 14 in the final over as RPS ended on 133/8 chasing 138.',
+  },
+  {
+    id: 70,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'RCB vs RR · Bengaluru · April 30, 2019',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'In the rain-reduced 5-over match between RCB and RR (2019), Shreyas Gopal took a hat-trick dismissing Kohli, de Villiers, and which third batter?',
+    reviewTitle: 'Shreyas Gopal 5-Over Hat-Trick Victim (2019)',
+    options: [
+      { key: 'A', label: 'Marcus Stoinis' },
+      { key: 'B', label: 'Shimron Hetmyer' },
+      { key: 'C', label: 'Heinrich Klaasen' },
+      { key: 'D', label: 'Parthiv Patel' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Marcus Stoinis',
+    explanation: 'Gopal dismissed Kohli, de Villiers, and Stoinis on consecutive deliveries in over two.',
+  },
+  {
+    id: 71,
+    inputType: 'fib',
+    formatCategory: 'fib',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'MI vs LSG · Eliminator · Chennai · May 24, 2023',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'Which MI pacer returned 5/5 in the 2023 Eliminator vs LSG to equal Anil Kumble’s record for best figures by an Indian?',
+    reviewTitle: 'Akash Madhwal 5/5 Eliminator Spell (2023)',
+    acceptedAnswers: ['akash madhwal', 'madhwal'],
+    correctDisplay: 'Akash Madhwal',
+    fibLabel: 'Bowler Name',
+    explanation: 'Akash Madhwal took 5/5 in 3.3 overs as LSG were bowled out for 101.',
+  },
+  {
+    id: 72,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2024,
+    matchContext: 'RCB vs SRH · Bengaluru · April 15, 2024',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'When Sunrisers Hyderabad smashed 287/3 against RCB on April 15, 2024, exactly how many sixes did SRH hit in that innings?',
+    reviewTitle: 'SRH Sixes in 287/3 vs RCB (2024)',
+    options: [
+      { key: 'A', label: '22 sixes' },
+      { key: 'B', label: '19 sixes' },
+      { key: 'C', label: '24 sixes' },
+      { key: 'D', label: '20 sixes' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '22 sixes',
+    explanation: 'Led by Travis Head (8 sixes) and Heinrich Klaasen (7), SRH struck 22 sixes in 20 overs.',
+  },
+  {
+    id: 73,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2026,
+    matchContext: 'IPL 2026 Purple Cap',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'In IPL 2026, Kagiso Rabada claimed the Purple Cap for Gujarat Titans with how many wickets in 17 matches?',
+    reviewTitle: 'Rabada 2026 Purple Cap Tally',
+    options: [
+      { key: 'A', label: '29 wickets' },
+      { key: 'B', label: '24 wickets' },
+      { key: 'C', label: '31 wickets' },
+      { key: 'D', label: '26 wickets' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '29 wickets',
+    explanation: 'Rabada finished with 29 wickets, three shy of the shared 32-wicket single-season record.',
+  },
+  {
+    id: 74,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'SRH vs MI · Hyderabad · April 6, 2019',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'Alzarri Joseph finished with the all-time best IPL figures of 6/12 on debut (2019). Whom did he dismiss for his sixth and final wicket?',
+    reviewTitle: 'Alzarri Joseph 6th Wicket (2019)',
+    options: [
+      { key: 'A', label: 'Siddarth Kaul' },
+      { key: 'B', label: 'Bhuvneshwar Kumar' },
+      { key: 'C', label: 'Rashid Khan' },
+      { key: 'D', label: 'Deepak Hooda' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Siddarth Kaul',
+    explanation: 'Siddarth Kaul edged behind to Quinton de Kock for a golden duck to seal 6/12.',
+  },
+  {
+    id: 75,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'Opening Night · April 18, 2008',
+    difficulty: 'EXPERT',
+    points: 150,
+    prompt:
+      'In the IPL’s very first match (2008), Brendon McCullum struck the tournament’s first-ever six off which RCB bowler?',
+    reviewTitle: 'First-Ever IPL Six Bowler (2008)',
+    options: [
+      { key: 'A', label: 'Zaheer Khan' },
+      { key: 'B', label: 'Praveen Kumar' },
+      { key: 'C', label: 'Ashley Noffke' },
+      { key: 'D', label: 'Jacques Kallis' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Zaheer Khan',
+    explanation: 'Praveen Kumar bowled over one; McCullum edged Zaheer Khan over third man for six in over two.',
   },
 ];
 
-function fisherYatesShuffle<T>(items: T[]): T[] {
+/** Deterministic seeded PRNG (mulberry32) so every player gets the exact same daily quiz. */
+function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function seededShuffle<T>(items: T[], rand: () => number): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = Math.floor(rand() * (i + 1));
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
 }
 
-const RUN_LENGTH_CONFIG: Record<10 | 12 | 15, { easy: number; standard: number; expert: number }> = {
-  10: { easy: 3, standard: 4, expert: 3 },
-  12: { easy: 4, standard: 5, expert: 3 },
-  15: { easy: 4, standard: 6, expert: 5 },
-};
-
-// Weighted pool so most players get 10 or 12 questions, and occasionally 15
-const WEIGHTED_RUN_LENGTHS: Array<10 | 12 | 15> = [10, 10, 10, 12, 12, 12, 15];
+export const DAILY_QUESTION_COUNT = 5;
 
 /**
- * Produces a balanced randomized run of 10, 12, or 15 questions (mostly 10 or 12):
- * 1) Draws proportionally from EASY, STANDARD, and EXPERT pools.
- * 2) Shuffles question order so seasons and difficulties are completely mixed.
- * 3) Shuffles MCQ option order and updates `correctOption` to match the moved key.
+ * Generates today's exact 5-question Daily IPL Quiz (refreshing at 12:00 AM IST):
+ * - Always 2 EASY + 2 STANDARD + 1 EXPERT
+ * - Zero repeats across all 15 days in a full bank cycle (30 Easy / 30 Standard / 15 Expert)
+ * - Same 5 questions for everyone on the same IST calendar date
  */
-export function buildShuffledQuiz(): QuizQuestion[] {
-  const targetLength =
-    WEIGHTED_RUN_LENGTHS[Math.floor(Math.random() * WEIGHTED_RUN_LENGTHS.length)];
-  const quota = RUN_LENGTH_CONFIG[targetLength];
+export function buildDailyQuiz(dayNumber: number): QuizQuestion[] {
+  const zeroBasedDay = Math.max(0, dayNumber - 1);
+  const easyPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EASY');
+  const standardPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'STANDARD');
+  const expertPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EXPERT');
 
-  const easyPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EASY'));
-  const standardPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'STANDARD'));
-  const expertPool = fisherYatesShuffle(QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EXPERT'));
+  const cycleLength = Math.min(
+    Math.floor(easyPool.length / 2),
+    Math.floor(standardPool.length / 2),
+    expertPool.length
+  );
+  const cycleIndex = Math.floor(zeroBasedDay / cycleLength);
+  const dayInCycle = zeroBasedDay % cycleLength;
 
-  const selected = [
-    ...easyPool.slice(0, quota.easy),
-    ...standardPool.slice(0, quota.standard),
-    ...expertPool.slice(0, quota.expert),
+  // Each 15-day cycle gets its own fixed permutation so zero questions repeat within a cycle
+  const shuffledEasy = seededShuffle(easyPool, mulberry32(101 + cycleIndex * 997));
+  const shuffledStandard = seededShuffle(standardPool, mulberry32(202 + cycleIndex * 997));
+  const shuffledExpert = seededShuffle(expertPool, mulberry32(303 + cycleIndex * 997));
+
+  const picked: QuizQuestion[] = [
+    shuffledEasy[dayInCycle * 2],
+    shuffledEasy[dayInCycle * 2 + 1],
+    shuffledStandard[dayInCycle * 2],
+    shuffledStandard[dayInCycle * 2 + 1],
+    shuffledExpert[dayInCycle],
   ];
 
-  const shuffledQuestions = fisherYatesShuffle(selected);
+  // Shuffle order of today's 5 questions & MCQ choices deterministically by day
+  const ordered = seededShuffle(picked, mulberry32(505 + dayNumber * 131));
 
-  return shuffledQuestions.map((q) => {
+  return ordered.map((q) => {
     if (q.inputType !== 'mcq' || !q.options || !q.correctOption) {
       return { ...q };
     }
 
     const correctLabel = q.options.find((opt) => opt.key === q.correctOption)?.label;
-    const shuffledLabels = fisherYatesShuffle(q.options.map((opt) => opt.label));
+    const shuffledLabels = seededShuffle(
+      q.options.map((opt) => opt.label),
+      mulberry32(707 + dayNumber * 73 + q.id * 37)
+    );
 
     const newOptions = shuffledLabels.map((label, idx) => ({
       key: OPTION_KEYS[idx],
