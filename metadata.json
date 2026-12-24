@@ -1,0 +1,6 @@
+{
+  "name": "Crease & Crown",
+  "description": "Test your command of every IPL season from 2008 to 2026 across 20 trivia questions, fill-in-the-blank challenges, and masked-scorecard picture clues.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

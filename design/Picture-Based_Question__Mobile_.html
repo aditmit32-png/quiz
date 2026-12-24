@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crease &amp; Crown — Picture Question (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="51eec1d42b1b91fa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002465',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B82',
+        'light-on-primary-container': '#8DA8F6',
+        'light-secondary': '#B80C30',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DC2F46',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#747682',
+        'light-outline-variant': '#C4C6D2',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B3C5FF',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#032B73',
+        'dark-primary-container': '#1B3B82',
+        'dark-on-primary-container': '#8DA8F6',
+        'dark-secondary': '#FFB3B3',
+        'dark-on-secondary': '#680016',
+        'dark-secondary-container': '#B1022C',
+        'dark-on-secondary-container': '#FFBDBD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C4C6D2',
+        'dark-outline': '#8E909C',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#3F5BA4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20">
+      <div class="px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_cricket</span>
+          </div>
+          <div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-none block">CREASE &amp; CROWN</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Q 14 / 20 · VISUAL</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">timer</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">00:25</span>
+        </div>
+      </div>
+      <div class="w-full h-1 bg-light-surface-container-high">
+        <div class="h-1 bg-light-secondary" style="width: 83%;"></div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 py-4 flex flex-col gap-4">
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <header class="px-3.5 py-2 border-b border-light-outline-variant bg-light-surface-container-low flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary">HIDDEN IN PICTURE</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">FINAL · 2019</span>
+        </header>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuaEHBNhQoGEhcyhaZUVg0oWsCXEHhxyTFhhj3drBIRF28lEgICQdRYhT57n_NAhB2_3iLczEgkI_NgYjJj2Ryyv9cyql-OhVfacbWfubrw2c0xoksgi2LQbjynHSkppcTsHjfY7tIozXuH-BlMpSvetMl4gShWaZxqkIYppmIwyc0MJxKiOfDrGZ7UC7kh_4BcRzVz3RwTESI8jijaKdvAiwvmtOlN_N5esHamgcyM5Rp97VMvMtgpNZ8n94" alt="Fast bowler celebrating last-ball wicket" class="w-full h-44 object-cover block" data-stitch-original-src="ee7e1c45a5a1d794===../../images/ipl_final_last_ball.jpg">
+
+        <div class="p-3 bg-light-inverse-surface text-light-inverse-on-surface flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">MI 149/8</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm opacity-75">VS</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">CSK 148/7</span>
+          </div>
+          <div class="px-3 py-1.5 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">RESULT: [HIDDEN MARGIN]</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="p-4 border-b border-light-outline-variant">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface text-balance">
+            On the final ball of the 2019 IPL Final, what was Mumbai Indians&#39; exact winning margin?
+          </h1>
+        </div>
+        <div class="p-4 flex flex-col gap-2.5">
+          <button type="button" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded p-3 flex items-center gap-2.5">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-6 h-6 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">A</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Won by 1 run</span>
+          </button>
+          <button type="button" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded p-3 flex items-center gap-2.5">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-6 h-6 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">B</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Won by 2 runs</span>
+          </button>
+          <button type="button" class="w-full text-left bg-light-surface-container-lowest border border-light-outline-variant rounded p-3 flex items-center gap-2.5">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md w-6 h-6 rounded bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">C</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Won in Super Over</span>
+          </button>
+        </div>
+        <footer class="px-4 py-3 bg-light-surface-container-low border-t border-light-outline-variant">
+          <button type="button" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Unmask &amp; Lock</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>

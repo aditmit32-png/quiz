@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crease &amp; Crown — Sign In or Play as Guest</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="51eec1d42b1b91fa===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#002465',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B3B82',
+        'light-on-primary-container': '#8DA8F6',
+        'light-secondary': '#B80C30',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DC2F46',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F9FC',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FC',
+        'light-surface-dim': '#D8DADD',
+        'light-surface-bright': '#F7F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#ECEEF1',
+        'light-surface-container-high': '#E6E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#747682',
+        'light-outline-variant': '#C4C6D2',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F4',
+        'light-inverse-primary': '#B3C5FF',
+        'dark-primary': '#B3C5FF',
+        'dark-on-primary': '#032B73',
+        'dark-primary-container': '#1B3B82',
+        'dark-on-primary-container': '#8DA8F6',
+        'dark-secondary': '#FFB3B3',
+        'dark-on-secondary': '#680016',
+        'dark-secondary-container': '#B1022C',
+        'dark-on-secondary-container': '#FFBDBD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2D',
+        'dark-surface-container-highest': '#323538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C4C6D2',
+        'dark-outline': '#8E909C',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#3F5BA4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Brand Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-3.5 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">sports_cricket</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight leading-none">CREASE &amp; CROWN</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant">2008–2026</span>
+          </div>
+        </div>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm">
+          <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+          <span data-design-text-token="mono-sm">19 SEASONS ARCHIVE</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Entry Stage -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+        <!-- Left Column (7 cols): Editorial Pitch & Matchday Visual -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary uppercase tracking-wide">
+              INDIAN PREMIER LEAGUE TRIVIA · 2008 TO 2026
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Test Your Command of Every IPL Season, 2008 to 2026.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              Twenty high-stakes questions across 19 championship campaigns—combining multiple-choice, fill-in-the-blank, and masked-scorecard picture clues against a live countdown clock.
+            </p>
+          </div>
+
+          <!-- Trophy Visual Card -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <div class="relative bg-light-surface-container-high">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTscyHsKk6PAvvKPA3yHSHx48KHj0s6G1WCPXdPO2Wap-kfqdeTj0-NbBAnzwC6bqhXiUDD08L38ue6vZPg1H-kTk695McatAvW2FW0pQ9xFqx3EHgjPMIZoZFKx70C1b0f7pfONkNyr30tBs3btO5e-dOWMeN369vgDWlug3n85LZs4-DURSMaKGQRUyeUcQfNYituTzCYlWD9LrHn0RELWXE4vaPNXWhEZPGz3cxJQk6I3GdCsGDoEIO" alt="Championship cricket trophy resting on green turf under stadium floodlights" class="w-full h-64 object-cover block" data-stitch-original-src="569e3c01671dd816===../../images/ipl_trophy_moment.jpg">
+            </div>
+            <div class="grid grid-cols-3 divide-x divide-light-outline-variant bg-light-surface-container-lowest">
+              <div class="p-gutter-md">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums block">20</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Questions / Run</span>
+              </div>
+              <div class="p-gutter-md">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-secondary tabular-nums block">25s</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Countdown Timer</span>
+              </div>
+              <div class="p-gutter-md">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums block">3</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Picture &amp; Text Modes</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right Column (5 cols): Email Login or Play as Guest Card -->
+        <section class="lg:col-span-5">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant bg-light-surface-container-low">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Step to the Crease
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-0.5 text-balance">
+                Sign in with your email to save your score, or play immediately as a guest.
+              </p>
+            </header>
+
+            <form id="login-form" class="p-gutter-lg flex flex-col gap-gutter-md" novalidate>
+              <!-- Email Input -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Email Address</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md">mail</span>
+                  <input id="email-input" type="email" placeholder="cricket.fan@example.com" inputmode="email" aria-describedby="email-hint" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+                <span id="email-hint" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Used to track your 20-question score and season accuracy.
+                </span>
+              </label>
+
+              <!-- Optional Player Handle -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Display Name (Optional)</span>
+                <input id="name-input" type="text" placeholder="e.g. PavilionAnalyst" class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <!-- Primary Email Sign-In CTA -->
+              <button id="email-start-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+                <span data-design-text-token="label-lg">Sign In with Email &amp; Start</span>
+              </button>
+
+              <!-- Divider -->
+              <div class="flex items-center gap-gutter-sm">
+                <div class="flex-1 h-px bg-light-outline-variant"></div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">OR</span>
+                <div class="flex-1 h-px bg-light-outline-variant"></div>
+              </div>
+
+              <!-- Secondary Guest CTA -->
+              <button id="guest-start-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low hover:border-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">person_outline</span>
+                <span data-design-text-token="label-lg">Play as Guest</span>
+              </button>
+
+              <!-- Session Status Feedback -->
+              <div id="entry-feedback" hidden class="p-3 rounded border border-success bg-success-container text-on-success-container">
+                <p id="entry-feedback-title" data-design-text-token="title-md" class="font-title text-title-md"></p>
+                <p id="entry-feedback-body" data-design-text-token="body-md" class="font-body text-body-md mt-0.5"></p>
+              </div>
+            </form>
+
+            <footer class="px-gutter-lg py-3 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Final score shown after Question 20</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">NO PASSWORD NEEDED</span>
+            </footer>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('email-input');
+      const nameInput = document.getElementById('name-input');
+      const guestBtn = document.getElementById('guest-start-btn');
+      const feedback = document.getElementById('entry-feedback');
+      const feedbackTitle = document.getElementById('entry-feedback-title');
+      const feedbackBody = document.getElementById('entry-feedback-body');
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const email = emailInput.value.trim();
+        const name = nameInput.value.trim();
+        if (!email || !email.includes('@')) {
+          feedback.className = 'p-3 rounded border border-light-error bg-light-error-container text-light-on-error-container';
+          feedbackTitle.textContent = 'Enter a valid email address';
+          feedbackBody.textContent = 'Please provide an email to save your score, or choose Play as Guest below.';
+          feedback.hidden = false;
+          emailInput.focus();
+          return;
+        }
+        const label = name || email.split('@')[0];
+        feedback.className = 'p-3 rounded border border-success bg-success-container text-on-success-container';
+        feedbackTitle.textContent = 'Signed in as ' + label;
+        feedbackBody.textContent = 'Your 20-question IPL quiz session is ready. Scores will be saved to ' + email + '.';
+        feedback.hidden = false;
+      });
+
+      guestBtn.addEventListener('click', function () {
+        feedback.className = 'p-3 rounded border border-success bg-success-container text-on-success-container';
+        feedbackTitle.textContent = 'Guest Session Ready';
+        feedbackBody.textContent = 'Starting 20-question IPL quiz as Guest. You will see your full score breakdown at the end.';
+        feedback.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>
