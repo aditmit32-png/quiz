@@ -16,9 +16,355 @@ const IMG_YUZVENDRA_CHAHAL = '/src/assets/images/real/yuzvendra_chahal.jpg';
 const OPTION_KEYS: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
-  // 1 — Image-based (player portrait: Makhaya Ntini)
+  // ========================
+  // 6 EASY QUESTIONS (100 PTS)
+  // ========================
   {
     id: 1,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2008,
+    matchContext: 'IPL 2008 Final · DY Patil Stadium',
+    difficulty: 'EASY',
+    points: 100,
+    prompt: 'Which franchise won the inaugural IPL season in 2008?',
+    reviewTitle: 'Inaugural IPL Champions (2008)',
+    options: [
+      { key: 'A', label: 'Rajasthan Royals' },
+      { key: 'B', label: 'Chennai Super Kings' },
+      { key: 'C', label: 'Mumbai Indians' },
+      { key: 'D', label: 'Kolkata Knight Riders' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Rajasthan Royals',
+    explanation:
+      'Led by Shane Warne, Rajasthan Royals defeated Chennai Super Kings by 3 wickets on the final ball of the 2008 Final.',
+  },
+  {
+    id: 2,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2016,
+    matchContext: 'IPL 2016 Orange Cap',
+    difficulty: 'EASY',
+    points: 100,
+    prompt:
+      'Who holds the record for the most runs in a single IPL season, scoring 973 runs in 2016?',
+    reviewTitle: 'Most Runs in One IPL Season (2016)',
+    options: [
+      { key: 'A', label: 'Virat Kohli' },
+      { key: 'B', label: 'David Warner' },
+      { key: 'C', label: 'Shubman Gill' },
+      { key: 'D', label: 'Jos Buttler' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Virat Kohli',
+    explanation:
+      'Virat Kohli piled up 973 runs—including four centuries—in 16 matches for RCB during IPL 2016.',
+  },
+  {
+    id: 3,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2008-2013',
+    season: 2013,
+    matchContext: 'RCB vs PWI · Bengaluru · 2013',
+    difficulty: 'EASY',
+    points: 100,
+    prompt:
+      'Who smashed the fastest century in IPL history off just 30 balls for RCB against Pune Warriors India in 2013?',
+    reviewTitle: 'Fastest IPL Century (30 Balls, 2013)',
+    options: [
+      { key: 'A', label: 'Chris Gayle' },
+      { key: 'B', label: 'AB de Villiers' },
+      { key: 'C', label: 'Yusuf Pathan' },
+      { key: 'D', label: 'Glenn Maxwell' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Chris Gayle',
+    explanation:
+      'Chris Gayle reached 100 off 30 balls and finished on an unbeaten 175* off 66 deliveries, the highest individual score in IPL history.',
+  },
+  {
+    id: 4,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'IPL 2023 Final · Ahmedabad',
+    difficulty: 'EASY',
+    points: 100,
+    prompt:
+      'Which franchise won IPL 2023 under MS Dhoni to draw level with Mumbai Indians on five titles?',
+    reviewTitle: 'IPL 2023 Champions',
+    options: [
+      { key: 'A', label: 'Chennai Super Kings' },
+      { key: 'B', label: 'Gujarat Titans' },
+      { key: 'C', label: 'Mumbai Indians' },
+      { key: 'D', label: 'Kolkata Knight Riders' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Chennai Super Kings',
+    explanation:
+      'CSK chased a rain-revised target against Gujarat Titans on the final ball thanks to Ravindra Jadeja’s six and four.',
+  },
+  {
+    id: 5,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2024,
+    matchContext: 'IPL 2024 Final · Chennai',
+    difficulty: 'EASY',
+    points: 100,
+    prompt:
+      'Which franchise won the IPL 2024 championship by defeating Sunrisers Hyderabad in the final?',
+    reviewTitle: 'IPL 2024 Champions',
+    options: [
+      { key: 'A', label: 'Kolkata Knight Riders' },
+      { key: 'B', label: 'Chennai Super Kings' },
+      { key: 'C', label: 'Rajasthan Royals' },
+      { key: 'D', label: 'Mumbai Indians' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kolkata Knight Riders',
+    explanation:
+      'KKR bowled SRH out for 113 and chased it down in 10.3 overs to lift their third IPL title.',
+  },
+  {
+    id: 6,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2025,
+    matchContext: 'IPL 2025 Final',
+    difficulty: 'EASY',
+    points: 100,
+    prompt:
+      'Which team lifted their maiden IPL trophy in 2025 by beating Punjab Kings in the final?',
+    reviewTitle: 'IPL 2025 Champions',
+    options: [
+      { key: 'A', label: 'Royal Challengers Bengaluru' },
+      { key: 'B', label: 'Delhi Capitals' },
+      { key: 'C', label: 'Punjab Kings' },
+      { key: 'D', label: 'Lucknow Super Giants' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Royal Challengers Bengaluru',
+    explanation:
+      'RCB defended 190/9 to edge Punjab Kings by 6 runs, with Krunal Pandya earning Player of the Match (2/17).',
+  },
+
+  // ============================
+  // 8 STANDARD QUESTIONS (125 PTS)
+  // ============================
+  {
+    id: 7,
+    inputType: 'mcq',
+    formatCategory: 'image',
+    era: '2008-2013',
+    season: 2009,
+    matchContext: 'RCB vs RR · Cape Town · April 18, 2009',
+    image: IMG_ANIL_KUMBLE,
+    imageAlt: 'Anil Kumble speaking from his study with cricket trophies behind him',
+    imageCaption: 'Anil Kumble — 5/5 in 3.1 overs, IPL 2009',
+    imageKind: 'portrait',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Anil Kumble (pictured) produced remarkable figures of 5/5 in Cape Town during IPL 2009. Which defending champion franchise did RCB bowl out for 58?',
+    reviewTitle: 'Kumble 5/5 Opponent in Cape Town (2009)',
+    options: [
+      { key: 'A', label: 'Rajasthan Royals' },
+      { key: 'B', label: 'Kolkata Knight Riders' },
+      { key: 'C', label: 'Deccan Chargers' },
+      { key: 'D', label: 'Kings XI Punjab' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Rajasthan Royals',
+    explanation:
+      'Defending 133/8, RCB dismantled reigning champions Rajasthan Royals for 58 in 15.1 overs as Kumble took 5/5.',
+  },
+  {
+    id: 8,
+    inputType: 'mcq',
+    formatCategory: 'image',
+    era: '2008-2013',
+    season: 2011,
+    matchContext: 'IPL 2011 Expansion Season',
+    image: IMG_MAHELA_JAYAWARDENE,
+    imageAlt: 'Mahela Jayawardene in Sri Lanka blue and yellow jersey on the field',
+    imageCaption: 'Mahela Jayawardene — Captain, IPL 2011',
+    imageKind: 'portrait',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Mahela Jayawardene (pictured) captained one of the two expansion franchises introduced in the 2011 season. Which franchise did he lead?',
+    reviewTitle: 'Jayawardene 2011 Expansion Franchise',
+    options: [
+      { key: 'A', label: 'Kochi Tuskers Kerala' },
+      { key: 'B', label: 'Pune Warriors India' },
+      { key: 'C', label: 'Rising Pune Supergiant' },
+      { key: 'D', label: 'Gujarat Lions' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kochi Tuskers Kerala',
+    explanation:
+      'Jayawardene led Kochi Tuskers Kerala in their only IPL campaign (2011), while Yuvraj Singh captained Pune Warriors India.',
+  },
+  {
+    id: 9,
+    inputType: 'mcq',
+    formatCategory: 'image',
+    era: '2020-2026',
+    season: 2022,
+    matchContext: 'RR vs KKR · Brabourne · April 18, 2022',
+    image: IMG_YUZVENDRA_CHAHAL,
+    imageAlt: 'Yuzvendra Chahal smiling in blue and orange India T20 jersey',
+    imageCaption: 'Yuzvendra Chahal — 5/40 & Hat-Trick, IPL 2022',
+    imageKind: 'portrait',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Yuzvendra Chahal (pictured) won the 2022 Purple Cap with 27 wickets for Rajasthan Royals. Against which team did he claim a famous hat-trick that season?',
+    reviewTitle: 'Chahal 2022 Hat-Trick Opponent',
+    options: [
+      { key: 'A', label: 'Kolkata Knight Riders' },
+      { key: 'B', label: 'Mumbai Indians' },
+      { key: 'C', label: 'Royal Challengers Bangalore' },
+      { key: 'D', label: 'Sunrisers Hyderabad' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Kolkata Knight Riders',
+    explanation:
+      'Chahal picked up four wickets—including a hat-trick (Shreyas Iyer, Shivam Mavi, Pat Cummins)—in the 17th over to flip the match for RR against KKR.',
+  },
+  {
+    id: 10,
+    inputType: 'mcq',
+    formatCategory: 'image',
+    era: '2008-2013',
+    season: 2010,
+    matchContext: 'MI vs RR · Mumbai · March 13, 2010',
+    image: IMG_YUSUF_PATHAN,
+    imageAlt: 'Yusuf Pathan smiling in casual striped polo shirt',
+    imageCaption: 'Yusuf Pathan — 100 off 37 balls, IPL 2010',
+    imageKind: 'portrait',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Yusuf Pathan (pictured) blasted a 37-ball century for Rajasthan Royals against Mumbai Indians in 2010. At which Mumbai stadium did that match take place?',
+    reviewTitle: 'Venue of Yusuf Pathan 37-Ball Ton (2010)',
+    options: [
+      { key: 'A', label: 'Brabourne Stadium' },
+      { key: 'B', label: 'Wankhede Stadium' },
+      { key: 'C', label: 'DY Patil Stadium' },
+      { key: 'D', label: 'MCA Stadium, Pune' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Brabourne Stadium',
+    explanation:
+      'With Wankhede under renovation for the 2011 World Cup, MI hosted 2010 home games at Brabourne Stadium, where Pathan hit 100 off 37 in a 4-run defeat.',
+  },
+  {
+    id: 11,
+    inputType: 'mcq',
+    formatCategory: 'image',
+    era: '2008-2013',
+    season: 2013,
+    matchContext: 'IPL Hat-Trick Record',
+    image: IMG_AMIT_MISHRA,
+    imageAlt: 'Amit Mishra in India Test sweater and cap',
+    imageCaption: 'Amit Mishra — All-Time IPL Hat-Trick Leader',
+    imageKind: 'portrait',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Amit Mishra (pictured) holds the unique IPL record for the most hat-tricks by any bowler. How many IPL hat-tricks did he take?',
+    reviewTitle: 'Amit Mishra Total IPL Hat-Tricks',
+    options: [
+      { key: 'A', label: '3 hat-tricks' },
+      { key: 'B', label: '2 hat-tricks' },
+      { key: 'C', label: '4 hat-tricks' },
+      { key: 'D', label: '5 hat-tricks' },
+    ],
+    correctOption: 'A',
+    correctDisplay: '3 hat-tricks',
+    explanation:
+      'Amit Mishra claimed three IPL hat-tricks: in 2008 (Delhi Daredevils), 2011 (Deccan Chargers), and 2013 (Sunrisers Hyderabad).',
+  },
+  {
+    id: 12,
+    inputType: 'fib',
+    formatCategory: 'fib',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'GT vs KKR · Ahmedabad · April 9, 2023',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Which KKR finisher smashed five consecutive sixes off Yash Dayal in the final over to pull off a stunning chase against Gujarat Titans in 2023?',
+    reviewTitle: 'Rinku Singh 5 Sixes vs GT (2023)',
+    acceptedAnswers: ['rinku singh', 'rinku'],
+    correctDisplay: 'Rinku Singh',
+    fibLabel: 'Batter Name',
+    explanation:
+      'Needing 28 runs from the final five deliveries, Rinku Singh cleared the boundary five times in a row to seal a 3-wicket win for KKR.',
+  },
+  {
+    id: 13,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2020-2026',
+    season: 2023,
+    matchContext: 'KKR vs RR · Eden Gardens · May 11, 2023',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'Who holds the record for the fastest half-century in IPL history, reaching fifty in just 13 balls for Rajasthan Royals against KKR in 2023?',
+    reviewTitle: 'Fastest IPL Fifty (13 Balls, 2023)',
+    options: [
+      { key: 'A', label: 'Yashasvi Jaiswal' },
+      { key: 'B', label: 'KL Rahul' },
+      { key: 'C', label: 'Pat Cummins' },
+      { key: 'D', label: 'Nicholas Pooran' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'Yashasvi Jaiswal',
+    explanation:
+      'Yashasvi Jaiswal broke the previous 14-ball mark held by KL Rahul and Pat Cummins, finishing 98* off 47 balls in a 9-wicket win.',
+  },
+  {
+    id: 14,
+    inputType: 'mcq',
+    formatCategory: 'mcq',
+    era: '2014-2019',
+    season: 2019,
+    matchContext: 'SRH vs MI · Hyderabad · April 6, 2019',
+    difficulty: 'STANDARD',
+    points: 125,
+    prompt:
+      'On his IPL debut for Mumbai Indians against SRH in 2019, Alzarri Joseph broke the all-time bowling record with 6/12. Whom did he bowl off his very first IPL delivery?',
+    reviewTitle: 'Alzarri Joseph First-Ball Wicket (2019)',
+    options: [
+      { key: 'A', label: 'David Warner' },
+      { key: 'B', label: 'Jonny Bairstow' },
+      { key: 'C', label: 'Manish Pandey' },
+      { key: 'D', label: 'Vijay Shankar' },
+    ],
+    correctOption: 'A',
+    correctDisplay: 'David Warner',
+    explanation:
+      'David Warner dragged Joseph’s very first IPL ball onto his stumps, sparking a record-breaking 6/12 spell as SRH collapsed for 96.',
+  },
+
+  // ==========================
+  // 6 EXPERT QUESTIONS (150 PTS)
+  // ==========================
+  {
+    id: 15,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2008-2013',
@@ -44,126 +390,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation:
       'Ntini bowled Sourav Ganguly on the final ball of the 5th over, then returned in the 17th over to dismiss Debabrata Das and David Hussey off consecutive balls.',
   },
-
-  // 2 — Image-based (player portrait: Anil Kumble)
   {
-    id: 2,
-    inputType: 'mcq',
-    formatCategory: 'image',
-    era: '2008-2013',
-    season: 2009,
-    matchContext: 'RCB vs RR · Cape Town · April 18, 2009',
-    image: IMG_ANIL_KUMBLE,
-    imageAlt: 'Anil Kumble speaking from his study with cricket trophies behind him',
-    imageCaption: 'Anil Kumble — 5/5 in 3.1 overs, IPL 2009',
-    imageKind: 'portrait',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'During Anil Kumble’s famous 5/5 in Cape Town (2009), defending champions RR were bowled out for 58. Three batters tied as RR’s top scorer with 11 each: Ravindra Jadeja, Yusuf Pathan, and which third player?',
-    reviewTitle: 'RR Joint Top-Scorer vs Kumble 5/5 (2009)',
-    options: [
-      { key: 'A', label: 'Tyron Henderson' },
-      { key: 'B', label: 'Dimitri Mascarenhas' },
-      { key: 'C', label: 'Graeme Smith' },
-      { key: 'D', label: 'Swapnil Asnodkar' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Tyron Henderson',
-    explanation:
-      'Chasing RCB’s 133/8, RR collapsed to 58 all out in 15.1 overs; Ravindra Jadeja (11), Yusuf Pathan (11), and South African all-rounder Tyron Henderson (11) shared top score.',
-  },
-
-  // 3 — Image-based (player portrait: Yusuf Pathan)
-  {
-    id: 3,
-    inputType: 'mcq',
-    formatCategory: 'image',
-    era: '2008-2013',
-    season: 2010,
-    matchContext: 'MI vs RR · Mumbai · March 13, 2010',
-    image: IMG_YUSUF_PATHAN,
-    imageAlt: 'Yusuf Pathan smiling in casual striped polo shirt',
-    imageCaption: 'Yusuf Pathan — 100 off 37 balls, IPL 2010',
-    imageKind: 'portrait',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Yusuf Pathan (pictured) bludgeoned a 37-ball century for Rajasthan Royals against Mumbai Indians in 2010, yet RR still fell 4 runs short. At which Mumbai ground was that match played?',
-    reviewTitle: 'Venue of Yusuf Pathan 37-Ball Ton (2010)',
-    options: [
-      { key: 'A', label: 'Brabourne Stadium' },
-      { key: 'B', label: 'Wankhede Stadium' },
-      { key: 'C', label: 'DY Patil Stadium' },
-      { key: 'D', label: 'MCA Stadium, Pune' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Brabourne Stadium',
-    explanation:
-      'With Wankhede undergoing renovations for the 2011 World Cup, Mumbai Indians played their 2010 home games at Brabourne Stadium, where Pathan hit 100 off 37 in a 212 vs 208 thriller.',
-  },
-
-  // 4 — Image-based (player portrait: Mahela Jayawardene)
-  {
-    id: 4,
-    inputType: 'mcq',
-    formatCategory: 'image',
-    era: '2008-2013',
-    season: 2010,
-    matchContext: 'KKR vs KXIP · Eden Gardens · April 4, 2010',
-    image: IMG_MAHELA_JAYAWARDENE,
-    imageAlt: 'Mahela Jayawardene in Sri Lanka blue and yellow jersey on the field',
-    imageCaption: 'Mahela Jayawardene — 110* off 59 balls, IPL 2010',
-    imageKind: 'portrait',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Replacing an injured Shaun Marsh in the warm-up, Mahela Jayawardene (pictured) opened and hit 110* off 59 balls for KXIP as they chased 201 against KKR in 2010. Who had smashed 88 off 42 for KKR earlier in that match?',
-    reviewTitle: 'KKR 88-Run Knock in Jayawardene 110* Match (2010)',
-    options: [
-      { key: 'A', label: 'Chris Gayle' },
-      { key: 'B', label: 'Sourav Ganguly' },
-      { key: 'C', label: 'David Hussey' },
-      { key: 'D', label: 'Angelo Mathews' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Chris Gayle',
-    explanation:
-      'Chris Gayle bludgeoned 88 off 42 balls to lift KKR to 200/3 at Eden Gardens, only for Jayawardene’s unbeaten 110* to carry KXIP home by 8 wickets with 10 balls left.',
-  },
-
-  // 5 — Image-based (player portrait: Amit Mishra)
-  {
-    id: 5,
-    inputType: 'mcq',
-    formatCategory: 'image',
-    era: '2008-2013',
-    season: 2013,
-    matchContext: 'PWI vs SRH · Pune · April 17, 2013',
-    image: IMG_AMIT_MISHRA,
-    imageAlt: 'Amit Mishra in India Test sweater and cap',
-    imageCaption: 'Amit Mishra — Three IPL Hat-Tricks',
-    imageKind: 'portrait',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Amit Mishra (pictured) is the only bowler with three IPL hat-tricks (2008, 2011, 2013). Against which opponent did he complete his third hat-trick while playing for Sunrisers Hyderabad?',
-    reviewTitle: 'Amit Mishra Third Hat-Trick Opponent (2013)',
-    options: [
-      { key: 'A', label: 'Pune Warriors India' },
-      { key: 'B', label: 'Kings XI Punjab' },
-      { key: 'C', label: 'Deccan Chargers' },
-      { key: 'D', label: 'Royal Challengers Bangalore' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Pune Warriors India',
-    explanation:
-      'Mishra dismissed Bhuvneshwar Kumar, Rahul Sharma, and Ashok Dinda in the 19th over against Pune Warriors India, defending just 119/8 for an 11-run SRH win.',
-  },
-
-  // 6 — Image-based (match-specific venue: Dubai International Stadium)
-  {
-    id: 6,
+    id: 16,
     inputType: 'mcq',
     formatCategory: 'image',
     era: '2020-2026',
@@ -187,41 +415,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOption: 'A',
     correctDisplay: 'Chris Gayle & Mayank Agarwal',
     explanation:
-      'With KL Rahul and Nicholas Pooran ineligible after batting in the first Super Over, Gayle smashed the opening ball for six before Mayank Agarwal struck consecutive boundaries to seal it.',
+      'With KL Rahul and Nicholas Pooran ineligible after batting in the first Super Over, Gayle smashed ball one for six before Mayank Agarwal struck consecutive fours.',
   },
-
-  // 7 — Image-based (player portrait: Yuzvendra Chahal)
   {
-    id: 7,
-    inputType: 'mcq',
-    formatCategory: 'image',
-    era: '2020-2026',
-    season: 2022,
-    matchContext: 'RR vs KKR · Brabourne · April 18, 2022',
-    image: IMG_YUZVENDRA_CHAHAL,
-    imageAlt: 'Yuzvendra Chahal smiling in blue and orange India T20 jersey',
-    imageCaption: 'Yuzvendra Chahal — 5/40 & Hat-Trick, IPL 2022',
-    imageKind: 'portrait',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'In his famous four-wicket 17th over against KKR at Brabourne Stadium (2022), Yuzvendra Chahal (pictured) claimed a hat-trick removing Shreyas Iyer, Shivam Mavi, and Pat Cummins. Who was his fourth victim, stumped off the first ball of that over?',
-    reviewTitle: 'Chahal 4-Wicket Over First Victim (2022)',
-    options: [
-      { key: 'A', label: 'Venkatesh Iyer' },
-      { key: 'B', label: 'Nitish Rana' },
-      { key: 'C', label: 'Andre Russell' },
-      { key: 'D', label: 'Sam Billings' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Venkatesh Iyer',
-    explanation:
-      'Chahal had Venkatesh Iyer stumped off ball one, then wrapped up the hat-trick on balls four, five, and six (Shreyas Iyer, Shivam Mavi, Pat Cummins) to flip the chase in RR’s 7-run win.',
-  },
-
-  // 8 — Text-only MCQ (2008)
-  {
-    id: 8,
+    id: 17,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2008-2013',
@@ -230,7 +427,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'EXPERT',
     points: 150,
     prompt:
-      'Which uncapped Goa opener partnered Graeme Smith at the top of the order for Rajasthan Royals in 2008, scoring 311 runs during their inaugural title run?',
+      'Which uncapped Goa opener partnered Graeme Smith at the top for Rajasthan Royals in 2008, scoring 311 runs during their inaugural title run?',
     reviewTitle: 'Swapnil Asnodkar Debut Season (2008)',
     options: [
       { key: 'A', label: 'Swapnil Asnodkar' },
@@ -241,37 +438,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctOption: 'A',
     correctDisplay: 'Swapnil Asnodkar',
     explanation:
-      'Hand-picked by Shane Warne, Swapnil Asnodkar scored 311 runs in 9 innings at a strike rate above 133, giving RR explosive starts alongside Graeme Smith.',
+      'Hand-picked by Shane Warne, Swapnil Asnodkar scored 311 runs in 9 innings at a strike rate above 133, giving RR brisk starts alongside Graeme Smith.',
   },
-
-  // 9 — Text-only MCQ (2009)
   {
-    id: 9,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2008-2013',
-    season: 2009,
-    matchContext: 'KKR vs RR · Cape Town · April 23, 2009',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'In the first-ever Super Over in IPL history (KKR vs RR, Cape Town 2009), which teenage left-arm fast bowler successfully defended 15 runs for Rajasthan Royals?',
-    reviewTitle: 'First IPL Super Over Bowler (2009)',
-    options: [
-      { key: 'A', label: 'Kamran Khan' },
-      { key: 'B', label: 'Amit Singh' },
-      { key: 'C', label: 'Munaf Patel' },
-      { key: 'D', label: 'Siddharth Trivedi' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Kamran Khan',
-    explanation:
-      'Eighteen-year-old Kamran Khan had already bowled KKR’s tense final over before dismissing Chris Gayle in the Super Over as RR defended 15 (after Yusuf Pathan hit 18 off 4 vs Ajantha Mendis).',
-  },
-
-  // 10 — Text-only FIB (2010)
-  {
-    id: 10,
+    id: 18,
     inputType: 'fib',
     formatCategory: 'fib',
     era: '2008-2013',
@@ -286,32 +456,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctDisplay: 'Pragyan Ojha',
     fibLabel: 'Bowler Name',
     explanation:
-      'Left-arm orthodox spinner Pragyan Ojha claimed 21 wickets in 16 matches for Deccan Chargers in 2010, becoming the first spinner—and first Indian—to win the Purple Cap.',
+      'Left-arm orthodox spinner Pragyan Ojha claimed 21 wickets in 16 matches for Deccan Chargers in 2010.',
   },
-
-  // 11 — Text-only FIB (2011)
   {
-    id: 11,
-    inputType: 'fib',
-    formatCategory: 'fib',
-    era: '2008-2013',
-    season: 2011,
-    matchContext: 'KXIP vs CSK · Mohali · April 13, 2011',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Which uncapped Kings XI Punjab opener stunned defending champions CSK with an unbeaten 120* off 63 balls chasing 189 at Mohali on April 13, 2011?',
-    reviewTitle: 'Paul Valthaty 120* vs CSK (2011)',
-    acceptedAnswers: ['paul valthaty', 'valthaty'],
-    correctDisplay: 'Paul Valthaty',
-    fibLabel: 'Batter Name',
-    explanation:
-      'Paul Valthaty hammered 19 fours and 2 sixes in his 120* off 63 deliveries, powering KXIP to a 6-wicket victory over CSK with five balls to spare.',
-  },
-
-  // 12 — Text-only MCQ (2014)
-  {
-    id: 12,
+    id: 19,
     inputType: 'mcq',
     formatCategory: 'mcq',
     era: '2014-2019',
@@ -333,35 +481,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation:
       'Manish Pandey was stumped by Sanju Samson off a wide googly; Tambe then dismissed Yusuf Pathan caught-and-bowled and Ryan ten Doeschate lbw on the next two legal balls.',
   },
-
-  // 13 — Text-only MCQ (2016)
   {
-    id: 13,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2014-2019',
-    season: 2016,
-    matchContext: 'RPS vs SRH · Visakhapatnam · May 10, 2016',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Adam Zampa claimed remarkable figures of 6/19 for Rising Pune Supergiants against Sunrisers Hyderabad in 2016, yet still ended up on the losing side. By how many runs did SRH win?',
-    reviewTitle: 'SRH Margin Despite Zampa 6/19 (2016)',
-    options: [
-      { key: 'A', label: '4 runs' },
-      { key: 'B', label: '1 run' },
-      { key: 'C', label: '7 runs' },
-      { key: 'D', label: '11 runs' },
-    ],
-    correctOption: 'A',
-    correctDisplay: '4 runs',
-    explanation:
-      'After Zampa held SRH to 137/8, Ashish Nehra defended 14 in the final over as RPS finished on 133/8—giving SRH a 4-run victory.',
-  },
-
-  // 14 — Text-only FIB (2018)
-  {
-    id: 14,
+    id: 20,
     inputType: 'fib',
     formatCategory: 'fib',
     era: '2014-2019',
@@ -376,152 +497,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     correctDisplay: 'Karn Sharma',
     fibLabel: 'Player Name',
     explanation:
-      'Leg-spinner Karn Sharma lifted the trophy with Sunrisers Hyderabad in 2016, Mumbai Indians in 2017, and Chennai Super Kings in 2018 (adding a fourth with CSK in 2021).',
-  },
-
-  // 15 — Text-only MCQ (2019)
-  {
-    id: 15,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2014-2019',
-    season: 2019,
-    matchContext: 'SRH vs MI · Hyderabad · April 6, 2019',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'Alzarri Joseph broke Sohail Tanvir’s 11-year-old bowling record by taking 6/12 on IPL debut (MI vs SRH, April 6, 2019). Whom did he dismiss for his sixth and final wicket to seal the record?',
-    reviewTitle: 'Alzarri Joseph 6th Wicket in 6/12 Spell (2019)',
-    options: [
-      { key: 'A', label: 'Siddarth Kaul' },
-      { key: 'B', label: 'Bhuvneshwar Kumar' },
-      { key: 'C', label: 'Rashid Khan' },
-      { key: 'D', label: 'Deepak Hooda' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Siddarth Kaul',
-    explanation:
-      'Joseph removed David Warner, Vijay Shankar, Deepak Hooda, Rashid Khan, and Bhuvneshwar Kumar before having Siddarth Kaul caught behind by Quinton de Kock for a golden duck.',
-  },
-
-  // 16 — Text-only MCQ (2019)
-  {
-    id: 16,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2014-2019',
-    season: 2019,
-    matchContext: 'RCB vs RR · Bengaluru · April 30, 2019',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'In the rain-shortened 5-overs-per-side match between RCB and RR in 2019, Shreyas Gopal took a hat-trick dismissing Virat Kohli, AB de Villiers, and which third batter?',
-    reviewTitle: 'Shreyas Gopal 5-Over Hat-Trick Victim (2019)',
-    options: [
-      { key: 'A', label: 'Marcus Stoinis' },
-      { key: 'B', label: 'Shimron Hetmyer' },
-      { key: 'C', label: 'Heinrich Klaasen' },
-      { key: 'D', label: 'Parthiv Patel' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Marcus Stoinis',
-    explanation:
-      'Gopal removed Kohli (long-on), De Villiers (cover), and Stoinis (caught at mid-off for a golden duck) in the second over before rain washed out RR’s chase.',
-  },
-
-  // 17 — Text-only FIB (2023)
-  {
-    id: 17,
-    inputType: 'fib',
-    formatCategory: 'fib',
-    era: '2020-2026',
-    season: 2023,
-    matchContext: 'MI vs LSG · Eliminator · Chennai · May 24, 2023',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'In the IPL 2023 Eliminator at Chepauk, which Mumbai Indians pacer returned 5/5 in 3.3 overs against Lucknow Super Giants to equal Anil Kumble’s record for best figures by an Indian?',
-    reviewTitle: 'Akash Madhwal 5/5 Eliminator Spell (2023)',
-    acceptedAnswers: ['akash madhwal', 'madhwal'],
-    correctDisplay: 'Akash Madhwal',
-    fibLabel: 'Bowler Name',
-    explanation:
-      'Akash Madhwal’s 5/5 dismantled LSG for 101 as Mumbai Indians cruised to an 81-run win and into Qualifier 2.',
-  },
-
-  // 18 — Text-only MCQ (2024)
-  {
-    id: 18,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2020-2026',
-    season: 2024,
-    matchContext: 'RCB vs SRH · Bengaluru · April 15, 2024',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'When Sunrisers Hyderabad smashed their record total of 287/3 against RCB on April 15, 2024, exactly how many sixes did SRH hit in that single innings?',
-    reviewTitle: 'SRH Sixes in 287/3 vs RCB (2024)',
-    options: [
-      { key: 'A', label: '22 sixes' },
-      { key: 'B', label: '19 sixes' },
-      { key: 'C', label: '24 sixes' },
-      { key: 'D', label: '20 sixes' },
-    ],
-    correctOption: 'A',
-    correctDisplay: '22 sixes',
-    explanation:
-      'Travis Head hit 8 sixes, Heinrich Klaasen struck 7, and Abdul Samad and Aiden Markram added the rest as SRH cleared the ropes 22 times alongside 19 fours in a 549-run aggregate match.',
-  },
-
-  // 19 — Text-only MCQ (2025)
-  {
-    id: 19,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2020-2026',
-    season: 2025,
-    matchContext: 'PBKS vs KKR · Mullanpur · April 15, 2025',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'When Punjab Kings defended 111 against KKR in 2025 (the lowest total ever defended in IPL history), KKR collapsed for 95. Who top-scored for KKR in that chase with 37?',
-    reviewTitle: 'KKR Top-Scorer in 111 Defense (2025)',
-    options: [
-      { key: 'A', label: 'Angkrish Raghuvanshi' },
-      { key: 'B', label: 'Ajinkya Rahane' },
-      { key: 'C', label: 'Rinku Singh' },
-      { key: 'D', label: 'Venkatesh Iyer' },
-    ],
-    correctOption: 'A',
-    correctDisplay: 'Angkrish Raghuvanshi',
-    explanation:
-      'Angkrish Raghuvanshi fought alone with 37, while Yuzvendra Chahal (4/28) and Marco Jansen (3/17) tore through KKR’s lineup to seal a historic 16-run PBKS win.',
-  },
-
-  // 20 — Text-only MCQ (2026)
-  {
-    id: 20,
-    inputType: 'mcq',
-    formatCategory: 'mcq',
-    era: '2020-2026',
-    season: 2026,
-    matchContext: 'IPL 2026 Purple Cap',
-    difficulty: 'EXPERT',
-    points: 150,
-    prompt:
-      'In IPL 2026, Gujarat Titans reached the final behind Purple Cap winner Kagiso Rabada. How many wickets did Rabada take across his 17 matches that season?',
-    reviewTitle: 'Rabada 2026 Purple Cap Tally',
-    options: [
-      { key: 'A', label: '29 wickets' },
-      { key: 'B', label: '24 wickets' },
-      { key: 'C', label: '31 wickets' },
-      { key: 'D', label: '26 wickets' },
-    ],
-    correctOption: 'A',
-    correctDisplay: '29 wickets',
-    explanation:
-      'Kagiso Rabada led the bowling charts in IPL 2026 with 29 wickets in 17 matches for Gujarat Titans, finishing second only to Harshal Patel/Dwayne Bravo’s shared 32-wicket single-season record.',
+      'Leg-spinner Karn Sharma lifted the trophy with Sunrisers Hyderabad in 2016, Mumbai Indians in 2017, and Chennai Super Kings in 2018.',
   },
 ];
 
@@ -536,7 +512,7 @@ function fisherYatesShuffle<T>(items: T[]): T[] {
 
 /**
  * Produces a randomized 20-question deck on every play:
- * 1) Shuffles question order so seasons are completely mixed (never chronological).
+ * 1) Shuffles question order so seasons and difficulties are mixed.
  * 2) Shuffles MCQ option order and updates `correctOption` to match the moved key.
  */
 export function buildShuffledQuiz(): QuizQuestion[] {

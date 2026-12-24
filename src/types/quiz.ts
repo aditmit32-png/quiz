@@ -17,7 +17,7 @@ export interface QuizQuestion {
   imageAlt?: string;
   imageCaption?: string;
   imageKind?: 'portrait' | 'venue';
-  difficulty: 'CHALLENGING' | 'EXPERT';
+  difficulty: 'EASY' | 'STANDARD' | 'EXPERT';
   points: number;
   prompt: string;
   reviewTitle: string;

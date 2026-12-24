@@ -141,7 +141,9 @@ export function QuizScreen({
   const difficultyBadgeClass =
     question.difficulty === 'EXPERT'
       ? 'bg-light-error-container text-light-on-error-container'
-      : 'bg-warning-container text-on-warning-container';
+      : question.difficulty === 'STANDARD'
+        ? 'bg-warning-container text-on-warning-container'
+        : 'bg-success-container text-on-success-container';
 
   const currentFormatLabel =
     question.formatCategory === 'image'

@@ -78,7 +78,7 @@ export function WelcomeScreen({
             <div className="relative z-10 p-5 sm:p-gutter-lg flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-light-secondary text-light-on-secondary font-mono text-mono-sm font-bold tracking-wider uppercase">
                 <ShieldAlert className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                <span>Hard Mode</span>
+                <span>IPL Quiz Challenge</span>
               </span>
               <span className="font-mono text-mono-sm text-white/85 uppercase tracking-wide">
                 2008–2026
@@ -91,34 +91,35 @@ export function WelcomeScreen({
                 Think You Actually Know the IPL?
               </h1>
               <p className="font-body text-body-md sm:text-body-lg text-white/90 max-w-xl text-pretty">
-                Deep-cut hat-tricks, forgotten innings, split-spell records, and obscure scorecard
-                moments. No hints, 25 seconds on the clock—most casual fans don’t clear 10.
+                A balanced 20-question test built for every cricket fan—classic champions and
+                headline records, regular-fan memories, and a final tier of deep-cut stumper
+                questions. No hints, 25 seconds on the clock.
               </p>
 
-              {/* Clean Challenge Strip */}
+              {/* Balanced Difficulty Strip */}
               <div className="pt-3 mt-1 border-t border-white/20 grid grid-cols-3 gap-3 sm:gap-gutter-lg">
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    20
+                    6
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Tough Questions
+                    Easy Warm-Ups
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    25s
+                    8
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Per Question
+                    Regular Fan
                   </span>
                 </div>
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    0
+                    6
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Hints Given
+                    Expert Cuts
                   </span>
                 </div>
               </div>
