@@ -148,9 +148,13 @@ export function QuizScreen({
   const currentFormatLabel =
     question.formatCategory === 'image'
       ? 'Image-Based'
-      : question.formatCategory === 'fib'
-        ? 'Fill-in-the-Blank'
-        : 'Multiple Choice';
+      : question.formatCategory === 'whoami'
+        ? 'Who Am I? Riddle'
+        : question.formatCategory === 'timeline'
+          ? 'Timeline Duel'
+          : question.formatCategory === 'fib'
+            ? 'Recall Challenge'
+            : 'Multiple Choice';
 
   const canLock =
     question.inputType === 'mcq' ? Boolean(selectedOption) : Boolean(fibValue.trim());

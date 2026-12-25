@@ -83,10 +83,16 @@ export function PlayerSessionModal({
         </header>
 
         <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4" noValidate>
-          <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Sign in with your email to save your score across runs, or continue playing immediately
-            as a guest.
-          </p>
+          <div className="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+            <span className="font-mono text-mono-sm text-light-primary uppercase tracking-wide">
+              Member Pass Perks
+            </span>
+            <ul className="font-body text-body-md text-light-on-surface-variant space-y-1 list-disc pl-4">
+              <li>Daily 3-question Bonus Round (Who Am I?, Timeline Duel &amp; Recall)</li>
+              <li>45 exclusive Member Vault questions (195 total bank)</li>
+              <li>Unlimited Practice Mode with Era filters (2008–2026)</li>
+            </ul>
+          </div>
 
           <label className="flex flex-col gap-1">
             <span className="font-label text-label-lg text-light-on-surface">Email Address</span>

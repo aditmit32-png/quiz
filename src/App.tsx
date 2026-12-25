@@ -1,11 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { buildDailyQuiz, QUIZ_TIME_SECONDS } from './data/questions';
+import {
+  buildDailyQuiz,
+  buildMemberBonusQuiz,
+  buildPracticeQuiz,
+  PRACTICE_QUESTION_COUNT,
+  QUIZ_TIME_SECONDS,
+} from './data/questions';
 import { PlayerSessionModal, ScoreboardPreviewModal } from './components/Modals';
 import { QuizScreen } from './components/QuizScreen';
 import { ScoreScreen } from './components/ScoreScreen';
 import { TopBar } from './components/TopBar';
 import { WelcomeScreen } from './components/WelcomeScreen';
-import type { AnswerRecord, PlayerSession, QuizQuestion, ScreenView } from './types/quiz';
+import type {
+  AnswerRecord,
+  EraFilter,
+  PlayerSession,
+  QuizMode,
+  QuizQuestion,
+  ScreenView,
+} from './types/quiz';
 import {
   playCompleteSound,
   playCorrectSound,
@@ -16,8 +29,11 @@ import {
 import {
   getISTDateKey,
   getISTDayNumber,
+  loadBonusDailyRecord,
   loadDailyState,
+  saveBonusDailyRecord,
   saveDailyCompletion,
+  type DailyCompletionRecord,
   type DailyStreakState,
 } from './utils/daily';
 import {
@@ -76,10 +92,19 @@ export default function App() {
   const [dateKey, setDateKey] = useState<string>(() => getISTDateKey());
   const [dayNumber, setDayNumber] = useState<number>(() => getISTDayNumber());
   const [dailyState, setDailyState] = useState<DailyStreakState>(() => loadDailyState(getISTDateKey()));
+  const [bonusRecord, setBonusRecord] = useState<DailyCompletionRecord | null>(() =>
+    loadBonusDailyRecord(getISTDateKey())
+  );
 
   const [screen, setScreen] = useState<ScreenView>('welcome');
+  const [quizMode, setQuizMode] = useState<QuizMode>('daily');
+  const [practiceEra, setPracticeEra] = useState<EraFilter>('ALL');
+
   const [player, setPlayer] = useState<PlayerSession>(() => loadPlayerSession());
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => loadSoundEnabled());
+
+  const dailyDeck = useMemo(() => buildDailyQuiz(dayNumber), [dayNumber]);
+  const bonusDeck = useMemo(() => buildMemberBonusQuiz(dayNumber), [dayNumber]);
 
   const [deck, setDeck] = useState<QuizQuestion[]>(() => buildDailyQuiz(getISTDayNumber()));
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -101,8 +126,10 @@ export default function App() {
         const liveDayNumber = getISTDayNumber();
         setDateKey(liveDateKey);
         setDayNumber(liveDayNumber);
-        setDeck(buildDailyQuiz(liveDayNumber));
         setDailyState(loadDailyState(liveDateKey));
+        setBonusRecord(loadBonusDailyRecord(liveDateKey));
+        setDeck(buildDailyQuiz(liveDayNumber));
+        setQuizMode('daily');
         setAnswers({});
         setCurrentIndex(0);
         setSecondsLeft(QUIZ_TIME_SECONDS);
@@ -128,11 +155,11 @@ export default function App() {
 
   const bestQuestionStreak = useMemo(() => computeBestStreak(deck, answers), [deck, answers]);
 
-  const finalizeDailyRun = useCallback(
+  const finalizeRun = useCallback(
     (finalAnswers: Record<number, AnswerRecord>) => {
       const earned = deck.reduce((sum, q) => sum + (finalAnswers[q.id]?.pointsEarned ?? 0), 0);
       const correct = deck.filter((q) => finalAnswers[q.id]?.isCorrect).length;
-      const saved = saveDailyCompletion({
+      const record: DailyCompletionRecord = {
         dateKey,
         dayNumber,
         questionIds: deck.map((q) => q.id),
@@ -142,12 +169,18 @@ export default function App() {
         totalPoints: earned,
         bestStreak: computeBestStreak(deck, finalAnswers),
         completedAt: new Date().toISOString(),
-      });
-      setDailyState(saved);
+      };
+
+      if (quizMode === 'daily') {
+        setDailyState(saveDailyCompletion(record));
+      } else if (quizMode === 'bonus') {
+        setBonusRecord(saveBonusDailyRecord(record));
+      }
+
       playCompleteSound(soundEnabled);
       setScreen('score');
     },
-    [deck, dateKey, dayNumber, soundEnabled]
+    [deck, dateKey, dayNumber, quizMode, soundEnabled]
   );
 
   const lockAnswer = useCallback(
@@ -212,13 +245,14 @@ export default function App() {
   ]);
 
   function handleStartDaily() {
+    setQuizMode('daily');
+    setDeck(dailyDeck);
     if (dailyState.todayRecord) {
       setAnswers(dailyState.todayRecord.answers);
       setScreen('score');
       return;
     }
     playSelectSound(soundEnabled);
-    setDeck(buildDailyQuiz(dayNumber));
     setAnswers({});
     setCurrentIndex(0);
     setSecondsLeft(QUIZ_TIME_SECONDS);
@@ -227,10 +261,55 @@ export default function App() {
   }
 
   function handleViewTodayResults() {
-    if (dailyState.todayRecord) {
-      setAnswers(dailyState.todayRecord.answers);
-      setScreen('score');
+    if (!dailyState.todayRecord) return;
+    setQuizMode('daily');
+    setDeck(dailyDeck);
+    setAnswers(dailyState.todayRecord.answers);
+    setScreen('score');
+  }
+
+  function handleStartBonus() {
+    if (player.mode !== 'email') {
+      setAuthModalOpen(true);
+      return;
     }
+    setQuizMode('bonus');
+    setDeck(bonusDeck);
+    if (bonusRecord) {
+      setAnswers(bonusRecord.answers);
+      setScreen('score');
+      return;
+    }
+    playSelectSound(soundEnabled);
+    setAnswers({});
+    setCurrentIndex(0);
+    setSecondsLeft(QUIZ_TIME_SECONDS);
+    questionStartRef.current = Date.now();
+    setScreen('quiz');
+  }
+
+  function handleViewBonusResults() {
+    if (!bonusRecord) return;
+    setQuizMode('bonus');
+    setDeck(bonusDeck);
+    setAnswers(bonusRecord.answers);
+    setScreen('score');
+  }
+
+  function handleStartPractice(era: EraFilter) {
+    if (player.mode !== 'email') {
+      setAuthModalOpen(true);
+      return;
+    }
+    playSelectSound(soundEnabled);
+    setPracticeEra(era);
+    setQuizMode('practice');
+    setDeck(buildPracticeQuiz(era, PRACTICE_QUESTION_COUNT));
+    setAnswers({});
+    setCurrentIndex(0);
+    setSecondsLeft(QUIZ_TIME_SECONDS);
+    questionStartRef.current = Date.now();
+    setScreen('quiz');
   }
 
   function handleUpdateEmail(email: string, displayName: string) {
@@ -243,6 +322,13 @@ export default function App() {
     const next: PlayerSession = { mode: 'guest', email: '', displayName: 'Guest' };
     setPlayer(next);
     savePlayerSession(next);
+    if (quizMode !== 'daily') {
+      setQuizMode('daily');
+      setDeck(dailyDeck);
+      setAnswers({});
+      setCurrentIndex(0);
+      setScreen('welcome');
+    }
   }
 
   function handleToggleSound() {
@@ -260,17 +346,25 @@ export default function App() {
       questionStartRef.current = Date.now();
       return;
     }
-    finalizeDailyRun(answers);
+    finalizeRun(answers);
   }
 
   function handleFinishEarly() {
-    finalizeDailyRun(answers);
+    finalizeRun(answers);
   }
+
+  const scoreAnswers =
+    quizMode === 'daily'
+      ? dailyState.todayRecord?.answers ?? answers
+      : quizMode === 'bonus'
+        ? bonusRecord?.answers ?? answers
+        : answers;
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
       <TopBar
         screen={screen}
+        quizMode={quizMode}
         dayNumber={dayNumber}
         questions={deck}
         currentIndex={currentIndex}
@@ -280,18 +374,24 @@ export default function App() {
         player={player}
         onLogoClick={() => setScreen('welcome')}
         onOpenAuth={() => setAuthModalOpen(true)}
-        onOpenSaveScore={() => setScreen('score')}
       />
 
       {screen === 'welcome' && (
         <WelcomeScreen
           dayNumber={dayNumber}
-          dailyQuestions={deck}
+          dailyQuestions={dailyDeck}
+          bonusQuestions={bonusDeck}
           dailyStreak={dailyState.currentStreak}
           bestDailyStreak={dailyState.bestStreak}
           todayRecord={dailyState.todayRecord}
+          todayBonusRecord={bonusRecord}
+          player={player}
           onStartDaily={handleStartDaily}
           onViewTodayResults={handleViewTodayResults}
+          onStartBonus={handleStartBonus}
+          onViewBonusResults={handleViewBonusResults}
+          onStartPractice={handleStartPractice}
+          onOpenAuth={() => setAuthModalOpen(true)}
         />
       )}
 
@@ -312,11 +412,13 @@ export default function App() {
 
       {screen === 'score' && (
         <ScoreScreen
+          quizMode={quizMode}
           dayNumber={dayNumber}
           questions={deck}
-          answers={dailyState.todayRecord?.answers ?? answers}
+          answers={scoreAnswers}
           dailyStreak={dailyState.currentStreak || (bestQuestionStreak > 0 ? 1 : 0)}
           onGoHome={() => setScreen('welcome')}
+          onPlayPracticeAgain={() => handleStartPractice(practiceEra)}
         />
       )}
 

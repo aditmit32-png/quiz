@@ -1,4 +1,5 @@
-import type { QuizQuestion } from '../types/quiz';
+import type { EraFilter, QuizQuestion } from '../types/quiz';
+import { EXTRA_DAILY_QUESTIONS, MEMBER_VAULT_QUESTIONS } from './expansionQuestions';
 
 export const QUIZ_TIME_SECONDS = 25;
 
@@ -16,11 +17,9 @@ const IMG_YUZVENDRA_CHAHAL = '/src/assets/images/real/yuzvendra_chahal.jpg';
 const OPTION_KEYS: Array<'A' | 'B' | 'C' | 'D'> = ['A', 'B', 'C', 'D'];
 
 /**
- * 75-question verified IPL bank (2008–2026):
- * - 30 EASY (2 per day)
- * - 30 STANDARD (2 per day)
- * - 15 EXPERT (1 per day)
- * Gives 15 consecutive zero-repeat daily quizzes refreshing at 12:00 AM IST.
+ * Base 75 verified IPL questions (2008–2026). Combined with EXTRA_DAILY_QUESTIONS (75)
+ * this forms the 150-question Daily Bank (60 EASY, 60 STANDARD, 30 EXPERT) for
+ * 30 consecutive zero-repeat daily quizzes refreshing at 12:00 AM IST.
  */
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // =====================================
@@ -817,7 +816,7 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     difficulty: 'STANDARD',
     points: 125,
     prompt:
-      'Who holds the record for the fastest fifty in IPL history (13 balls, for RR vs KKR in 2023)?',
+      'Who became the first player to score a 13-ball fifty in IPL history (for RR vs KKR in 2023)?',
     reviewTitle: 'Fastest IPL Fifty (13 Balls, 2023)',
     options: [
       { key: 'A', label: 'Yashasvi Jaiswal' },
@@ -1659,29 +1658,72 @@ function seededShuffle<T>(items: T[], rand: () => number): T[] {
   return arr;
 }
 
+export const DAILY_QUESTION_BANK: QuizQuestion[] = [...QUIZ_QUESTIONS, ...EXTRA_DAILY_QUESTIONS];
+export const MEMBER_COMBINED_BANK: QuizQuestion[] = [...DAILY_QUESTION_BANK, ...MEMBER_VAULT_QUESTIONS];
+
 export const DAILY_QUESTION_COUNT = 5;
+export const BONUS_QUESTION_COUNT = 3;
+export const PRACTICE_QUESTION_COUNT = 10;
+
+export const TOTAL_DAILY_BANK_SIZE = DAILY_QUESTION_BANK.length; // 150
+export const TOTAL_MEMBER_VAULT_SIZE = MEMBER_VAULT_QUESTIONS.length; // 45
+export const TOTAL_COMBINED_BANK_SIZE = MEMBER_COMBINED_BANK.length; // 195
+
+export const DAILY_CYCLE_DAYS = Math.min(
+  Math.floor(DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'EASY').length / 2),
+  Math.floor(DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'STANDARD').length / 2),
+  DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'EXPERT').length
+); // 30 zero-repeat days
+
+export const BONUS_CYCLE_DAYS = Math.min(
+  MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'whoami').length,
+  MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'timeline').length,
+  MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'fib').length
+); // 15 zero-repeat bonus days
+
+function shuffleQuestionOptions(q: QuizQuestion, seed: number): QuizQuestion {
+  if (q.inputType !== 'mcq' || !q.options || !q.correctOption) {
+    return { ...q };
+  }
+
+  const correctLabel = q.options.find((opt) => opt.key === q.correctOption)?.label;
+  const shuffledLabels = seededShuffle(
+    q.options.map((opt) => opt.label),
+    mulberry32(seed)
+  );
+
+  const newOptions = shuffledLabels.map((label, idx) => ({
+    key: OPTION_KEYS[idx],
+    label,
+  }));
+
+  const newCorrectKey =
+    newOptions.find((opt) => opt.label === correctLabel)?.key ?? q.correctOption;
+
+  return {
+    ...q,
+    options: newOptions,
+    correctOption: newCorrectKey,
+  };
+}
 
 /**
  * Generates today's exact 5-question Daily IPL Quiz (refreshing at 12:00 AM IST):
  * - Always 2 EASY + 2 STANDARD + 1 EXPERT
- * - Zero repeats across all 15 days in a full bank cycle (30 Easy / 30 Standard / 15 Expert)
+ * - Zero repeats across all 30 consecutive days in a full bank cycle
+ *   (60 Easy / 60 Standard / 30 Expert = 150 unique verified questions)
  * - Same 5 questions for everyone on the same IST calendar date
  */
 export function buildDailyQuiz(dayNumber: number): QuizQuestion[] {
   const zeroBasedDay = Math.max(0, dayNumber - 1);
-  const easyPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EASY');
-  const standardPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'STANDARD');
-  const expertPool = QUIZ_QUESTIONS.filter((q) => q.difficulty === 'EXPERT');
+  const easyPool = DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'EASY');
+  const standardPool = DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'STANDARD');
+  const expertPool = DAILY_QUESTION_BANK.filter((q) => q.difficulty === 'EXPERT');
 
-  const cycleLength = Math.min(
-    Math.floor(easyPool.length / 2),
-    Math.floor(standardPool.length / 2),
-    expertPool.length
-  );
+  const cycleLength = DAILY_CYCLE_DAYS;
   const cycleIndex = Math.floor(zeroBasedDay / cycleLength);
   const dayInCycle = zeroBasedDay % cycleLength;
 
-  // Each 15-day cycle gets its own fixed permutation so zero questions repeat within a cycle
   const shuffledEasy = seededShuffle(easyPool, mulberry32(101 + cycleIndex * 997));
   const shuffledStandard = seededShuffle(standardPool, mulberry32(202 + cycleIndex * 997));
   const shuffledExpert = seededShuffle(expertPool, mulberry32(303 + cycleIndex * 997));
@@ -1694,32 +1736,56 @@ export function buildDailyQuiz(dayNumber: number): QuizQuestion[] {
     shuffledExpert[dayInCycle],
   ];
 
-  // Shuffle order of today's 5 questions & MCQ choices deterministically by day
   const ordered = seededShuffle(picked, mulberry32(505 + dayNumber * 131));
+  return ordered.map((q) => shuffleQuestionOptions(q, 707 + dayNumber * 73 + q.id * 37));
+}
 
-  return ordered.map((q) => {
-    if (q.inputType !== 'mcq' || !q.options || !q.correctOption) {
-      return { ...q };
-    }
+/**
+ * Generates today's exclusive 3-question Member Bonus Round (12:00 AM IST refresh):
+ * - 1 "Who Am I?" mystery player riddle
+ * - 1 "Timeline Duel" (Which Happened First?)
+ * - 1 "Recall Challenge" (Fill-in-the-Blank stat/name)
+ * Zero repeats across 15 consecutive bonus days.
+ */
+export function buildMemberBonusQuiz(dayNumber: number): QuizQuestion[] {
+  const zeroBasedDay = Math.max(0, dayNumber - 1);
+  const whoamiPool = MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'whoami');
+  const timelinePool = MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'timeline');
+  const fibPool = MEMBER_VAULT_QUESTIONS.filter((q) => q.formatCategory === 'fib');
 
-    const correctLabel = q.options.find((opt) => opt.key === q.correctOption)?.label;
-    const shuffledLabels = seededShuffle(
-      q.options.map((opt) => opt.label),
-      mulberry32(707 + dayNumber * 73 + q.id * 37)
-    );
+  const cycleLength = BONUS_CYCLE_DAYS;
+  const cycleIndex = Math.floor(zeroBasedDay / cycleLength);
+  const dayInCycle = zeroBasedDay % cycleLength;
 
-    const newOptions = shuffledLabels.map((label, idx) => ({
-      key: OPTION_KEYS[idx],
-      label,
-    }));
+  const shuffledWhoami = seededShuffle(whoamiPool, mulberry32(1103 + cycleIndex * 887));
+  const shuffledTimeline = seededShuffle(timelinePool, mulberry32(1201 + cycleIndex * 887));
+  const shuffledFib = seededShuffle(fibPool, mulberry32(1307 + cycleIndex * 887));
 
-    const newCorrectKey =
-      newOptions.find((opt) => opt.label === correctLabel)?.key ?? q.correctOption;
+  const picked: QuizQuestion[] = [
+    shuffledWhoami[dayInCycle],
+    shuffledTimeline[dayInCycle],
+    shuffledFib[dayInCycle],
+  ];
 
-    return {
-      ...q,
-      options: newOptions,
-      correctOption: newCorrectKey,
-    };
-  });
+  return picked.map((q) => shuffleQuestionOptions(q, 1709 + dayNumber * 61 + q.id * 41));
+}
+
+/**
+ * Generates a fresh randomized Practice Mode set for signed-in members from the
+ * combined 195-question bank (150 Daily + 45 Member Vault), optionally filtered by era.
+ */
+export function buildPracticeQuiz(
+  eraFilter: EraFilter = 'ALL',
+  count: number = PRACTICE_QUESTION_COUNT
+): QuizQuestion[] {
+  const filtered =
+    eraFilter === 'ALL'
+      ? MEMBER_COMBINED_BANK
+      : MEMBER_COMBINED_BANK.filter((q) => q.era === eraFilter);
+
+  const seed = Math.floor(Date.now() ^ Math.floor(Math.random() * 1_000_000));
+  const shuffled = seededShuffle(filtered, mulberry32(seed));
+  const picked = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  return picked.map((q, idx) => shuffleQuestionOptions(q, seed + idx * 97 + q.id * 19));
 }

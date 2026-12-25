@@ -1,10 +1,14 @@
 export type ScreenView = 'welcome' | 'quiz' | 'score';
 
+export type QuizMode = 'daily' | 'bonus' | 'practice';
+
 export type QuestionInputType = 'mcq' | 'fib';
 
-export type QuestionFormatCategory = 'mcq' | 'fib' | 'image';
+export type QuestionFormatCategory = 'mcq' | 'fib' | 'image' | 'whoami' | 'timeline';
 
 export type QuestionEra = '2008-2013' | '2014-2019' | '2020-2026';
+
+export type EraFilter = 'ALL' | QuestionEra;
 
 export interface QuizQuestion {
   id: number;

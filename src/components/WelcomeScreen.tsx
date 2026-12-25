@@ -5,12 +5,23 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  Crown,
   Flame,
+  Lock,
   Play,
   Share2,
+  Shuffle,
+  Sparkles,
 } from 'lucide-react';
-import { IMG_EDEN_NIGHT } from '../data/questions';
-import type { AnswerRecord, QuizQuestion } from '../types/quiz';
+import {
+  DAILY_CYCLE_DAYS,
+  IMG_EDEN_NIGHT,
+  PRACTICE_QUESTION_COUNT,
+  TOTAL_COMBINED_BANK_SIZE,
+  TOTAL_DAILY_BANK_SIZE,
+  TOTAL_MEMBER_VAULT_SIZE,
+} from '../data/questions';
+import type { AnswerRecord, EraFilter, PlayerSession, QuizQuestion } from '../types/quiz';
 import {
   buildDailyShareText,
   getISTFormattedDate,
@@ -22,24 +33,47 @@ import { ImageWithFallback } from './ImageWithFallback';
 interface WelcomeScreenProps {
   dayNumber: number;
   dailyQuestions: QuizQuestion[];
+  bonusQuestions: QuizQuestion[];
   dailyStreak: number;
   bestDailyStreak: number;
   todayRecord: DailyCompletionRecord | null;
+  todayBonusRecord: DailyCompletionRecord | null;
+  player: PlayerSession;
   onStartDaily: () => void;
   onViewTodayResults: () => void;
+  onStartBonus: () => void;
+  onViewBonusResults: () => void;
+  onStartPractice: (era: EraFilter) => void;
+  onOpenAuth: () => void;
 }
+
+const ERA_OPTIONS: Array<{ value: EraFilter; label: string }> = [
+  { value: 'ALL', label: 'All Eras' },
+  { value: '2008-2013', label: '2008–2013' },
+  { value: '2014-2019', label: '2014–2019' },
+  { value: '2020-2026', label: '2020–2026' },
+];
 
 export function WelcomeScreen({
   dayNumber,
   dailyQuestions,
+  bonusQuestions,
   dailyStreak,
   bestDailyStreak,
   todayRecord,
+  todayBonusRecord,
+  player,
   onStartDaily,
   onViewTodayResults,
+  onStartBonus,
+  onViewBonusResults,
+  onStartPractice,
+  onOpenAuth,
 }: WelcomeScreenProps) {
   const [countdown, setCountdown] = useState(() => getNextISTMidnightCountdown());
-  const [copied, setCopied] = useState(false);
+  const [copiedDaily, setCopiedDaily] = useState(false);
+  const [copiedBonus, setCopiedBonus] = useState(false);
+  const [selectedEra, setSelectedEra] = useState<EraFilter>('ALL');
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -50,6 +84,8 @@ export function WelcomeScreen({
 
   const dateLabel = getISTFormattedDate();
   const hasCompletedToday = Boolean(todayRecord);
+  const hasCompletedBonus = Boolean(todayBonusRecord);
+  const isMember = player.mode === 'email';
 
   async function handleShareToday() {
     if (!todayRecord) return;
@@ -57,23 +93,43 @@ export function WelcomeScreen({
       dayNumber,
       dailyQuestions,
       todayRecord.answers as Record<number, AnswerRecord>,
-      dailyStreak
+      dailyStreak,
+      `Daily IPL #${dayNumber}`
     );
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      setCopiedDaily(true);
+      window.setTimeout(() => setCopiedDaily(false), 2200);
     } catch {
-      setCopied(false);
+      setCopiedDaily(false);
+    }
+  }
+
+  async function handleShareBonus() {
+    if (!todayBonusRecord) return;
+    const text = buildDailyShareText(
+      dayNumber,
+      bonusQuestions,
+      todayBonusRecord.answers as Record<number, AnswerRecord>,
+      0,
+      `Member Bonus #${dayNumber}`
+    );
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedBonus(true);
+      window.setTimeout(() => setCopiedBonus(false), 2200);
+    } catch {
+      setCopiedBonus(false);
     }
   }
 
   return (
-    <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-page-margin py-6 lg:py-gutter-xl flex flex-col justify-center animate-panel-enter">
+    <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-page-margin py-6 lg:py-gutter-lg flex flex-col gap-6 lg:gap-gutter-lg justify-center animate-panel-enter">
+      {/* Main Daily Quiz Row */}
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-lg items-stretch">
         {/* Left Column (7 cols): Daily Hero */}
         <section className="lg:col-span-7 flex flex-col">
-          <article className="relative bg-light-inverse-surface border border-light-outline-variant rounded-md overflow-hidden flex-1 flex flex-col justify-between min-h-[340px] sm:min-h-[420px]">
+          <article className="relative bg-light-inverse-surface border border-light-outline-variant rounded-md overflow-hidden flex-1 flex flex-col justify-between min-h-[320px] sm:min-h-[390px]">
             <ImageWithFallback
               src={IMG_EDEN_NIGHT}
               alt="Eden Gardens cricket stadium packed under floodlights at night"
@@ -102,17 +158,18 @@ export function WelcomeScreen({
                 Today’s Daily IPL Quiz
               </h1>
               <p className="font-body text-body-md sm:text-body-lg text-white/90 max-w-xl text-pretty">
-                Five fresh, verified IPL questions every single day—the same set for everyone,
-                resetting automatically at 12:00 AM IST with zero repeats across the cycle.
+                Five fresh, verified IPL questions every day—the same set for everyone, refreshing
+                automatically at 12:00 AM IST with zero repeats for {DAILY_CYCLE_DAYS} straight
+                days ({TOTAL_DAILY_BANK_SIZE}-question daily bank).
               </p>
 
               <div className="pt-3 mt-1 border-t border-white/20 grid grid-cols-3 gap-3 sm:gap-gutter-lg">
                 <div>
                   <span className="font-mono text-mono-lg text-white tabular-nums block leading-tight">
-                    5
+                    {DAILY_CYCLE_DAYS} Days
                   </span>
                   <span className="font-label text-label-sm text-white/75 uppercase">
-                    Questions Today
+                    No-Repeat Cycle
                   </span>
                 </div>
                 <div>
@@ -146,7 +203,9 @@ export function WelcomeScreen({
                     {hasCompletedToday ? 'Completed Today' : 'Ready to Play'}
                   </span>
                   <h2 className="font-headline text-headline-lg text-light-on-surface leading-tight">
-                    {hasCompletedToday ? `Score: ${todayRecord?.correctCount} / 5` : 'Step to the Crease'}
+                    {hasCompletedToday
+                      ? `Score: ${todayRecord?.correctCount} / ${todayRecord?.totalQuestions}`
+                      : 'Step to the Crease'}
                   </h2>
                 </div>
                 <div className="flex flex-col items-end shrink-0">
@@ -171,7 +230,7 @@ export function WelcomeScreen({
                           {todayRecord.correctCount}/{todayRecord.totalQuestions}
                         </strong>{' '}
                         ({todayRecord.totalPoints.toLocaleString()} PTS). Come back at 12:00 AM IST
-                        for 5 brand-new questions.
+                        for 5 fresh questions.
                       </p>
                     </div>
 
@@ -180,7 +239,7 @@ export function WelcomeScreen({
                       onClick={handleShareToday}
                       className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container transition-colors whitespace-nowrap"
                     >
-                      {copied ? (
+                      {copiedDaily ? (
                         <>
                           <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
                           <span>Copied Score to Clipboard</span>
@@ -205,8 +264,8 @@ export function WelcomeScreen({
                 ) : (
                   <>
                     <p className="font-body text-body-md text-light-on-surface-variant">
-                      Today’s 5-question line-up includes a balanced mix built for quick daily play
-                      with friends—no login required.
+                      Today’s 5-question line-up uses a balanced mix built for quick daily play—no
+                      login required.
                     </p>
 
                     <div className="grid grid-cols-3 gap-2 text-center">
@@ -272,6 +331,170 @@ export function WelcomeScreen({
           </article>
         </section>
       </div>
+
+      {/* Member Vault Row: Locked Preview for Guests / Unlocked Bonus & Practice Modes for Signed-In Members */}
+      <section className="w-full">
+        {!isMember ? (
+          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 sm:p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="flex flex-col gap-2 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm px-2.5 py-0.5 rounded bg-light-primary text-light-on-primary uppercase tracking-wide">
+                  <Crown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Member Pass</span>
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                  <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  +{TOTAL_MEMBER_VAULT_SIZE} Exclusive Vault Questions ({TOTAL_COMBINED_BANK_SIZE}{' '}
+                  Total)
+                </span>
+              </div>
+              <h2 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                Sign in to unlock Daily Bonus Rounds &amp; Unlimited Practice
+              </h2>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Guests get today’s 5 daily questions. Sign in with your email to also unlock{' '}
+                <strong className="text-light-on-surface">
+                  3 extra questions daily in exclusive formats
+                </strong>{' '}
+                (Who Am I? riddles, Timeline Duels &amp; Recall Challenges) plus unlimited{' '}
+                <strong className="text-light-on-surface">Practice Mode</strong> with Era filters.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg border border-light-secondary hover:opacity-90 transition-opacity whitespace-nowrap shrink-0"
+            >
+              <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Sign In to Unlock Extras</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </article>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-gutter-lg items-stretch">
+            {/* Member Exclusive 1: Daily 3-Question Bonus Round */}
+            <article className="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+              <div className="p-5 sm:p-gutter-lg flex flex-col gap-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm px-2.5 py-0.5 rounded bg-light-primary text-light-on-primary uppercase">
+                    <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    Member Bonus #{dayNumber}
+                  </span>
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                    {hasCompletedBonus ? 'Completed Today' : '3 Extra Today'}
+                  </span>
+                </div>
+                <div>
+                  <h2 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                    Daily Exclusive Formats
+                  </h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Signed in as <strong className="text-light-on-surface">{player.displayName}</strong>.
+                    Play 1 <strong>Who Am I?</strong> riddle, 1 <strong>Timeline Duel</strong>, and
+                    1 <strong>Recall Challenge</strong>—fresh every day at 12:00 AM IST.
+                  </p>
+                </div>
+
+                {hasCompletedBonus && todayBonusRecord ? (
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={handleShareBonus}
+                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container transition-colors whitespace-nowrap"
+                    >
+                      {copiedBonus ? (
+                        <>
+                          <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>Copied Bonus</span>
+                        </>
+                      ) : (
+                        <>
+                          <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            Share {todayBonusRecord.correctCount}/{todayBonusRecord.totalQuestions}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={onViewBonusResults}
+                      className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors whitespace-nowrap"
+                    >
+                      <span>View Answers</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onStartBonus}
+                    className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg border border-light-primary hover:bg-light-primary-container transition-colors whitespace-nowrap"
+                  >
+                    <Play className="w-4 h-4 fill-current shrink-0" aria-hidden="true" />
+                    <span>Play Bonus Round (3 Qs)</span>
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </button>
+                )}
+              </div>
+            </article>
+
+            {/* Member Exclusive 2: Endless 195-Question Practice Mode */}
+            <article className="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+              <div className="p-5 sm:p-gutter-lg flex flex-col gap-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-mono-sm px-2.5 py-0.5 rounded bg-light-secondary text-light-on-secondary uppercase">
+                    <Shuffle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    Practice Mode
+                  </span>
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant uppercase">
+                    {TOTAL_COMBINED_BANK_SIZE}-Question Bank
+                  </span>
+                </div>
+                <div>
+                  <h2 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                    Unlimited Net Session
+                  </h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">
+                    Don’t want to wait until midnight? Play randomized {PRACTICE_QUESTION_COUNT}
+                    -question sessions from the full {TOTAL_COMBINED_BANK_SIZE}-question archive.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter practice era">
+                  {ERA_OPTIONS.map((opt) => {
+                    const active = selectedEra === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setSelectedEra(opt.value)}
+                        className={`px-3 py-1.5 rounded font-mono text-mono-sm border transition-colors whitespace-nowrap ${
+                          active
+                            ? 'bg-light-primary text-light-on-primary border-light-primary'
+                            : 'bg-light-surface-container-low text-light-on-surface-variant border-light-outline-variant hover:border-light-primary'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onStartPractice(selectedEra)}
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap"
+                >
+                  <Shuffle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Start {PRACTICE_QUESTION_COUNT}-Q Practice</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          </div>
+        )}
+      </section>
     </main>
   );
 }

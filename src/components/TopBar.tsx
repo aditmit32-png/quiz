@@ -1,8 +1,9 @@
-import { Mail, Timer, User } from 'lucide-react';
-import type { AnswerRecord, PlayerSession, QuizQuestion, ScreenView } from '../types/quiz';
+import { Crown, Timer, User } from 'lucide-react';
+import type { AnswerRecord, PlayerSession, QuizMode, QuizQuestion, ScreenView } from '../types/quiz';
 
 interface TopBarProps {
   screen: ScreenView;
+  quizMode: QuizMode;
   dayNumber: number;
   questions: QuizQuestion[];
   currentIndex: number;
@@ -12,7 +13,6 @@ interface TopBarProps {
   player: PlayerSession;
   onLogoClick: () => void;
   onOpenAuth: () => void;
-  onOpenSaveScore?: () => void;
 }
 
 function CricketMark({ className = 'w-5 h-5' }: { className?: string }) {
@@ -37,6 +37,7 @@ function CricketMark({ className = 'w-5 h-5' }: { className?: string }) {
 
 export function TopBar({
   screen,
+  quizMode,
   dayNumber,
   questions,
   currentIndex,
@@ -46,8 +47,13 @@ export function TopBar({
   player,
   onLogoClick,
   onOpenAuth,
-  onOpenSaveScore,
 }: TopBarProps) {
+  const modeLabel =
+    quizMode === 'bonus'
+      ? `BONUS #${dayNumber}`
+      : quizMode === 'practice'
+        ? 'PRACTICE'
+        : `DAILY #${dayNumber}`;
   const answeredCount = Object.keys(answers).length;
   const total = questions.length;
   const formattedSeconds = String(Math.max(0, secondsLeft)).padStart(2, '0');
@@ -72,7 +78,7 @@ export function TopBar({
               CREASE &amp; CROWN
             </span>
             <span className="hidden sm:inline font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant whitespace-nowrap">
-              {screen === 'welcome' ? 'DAILY IPL' : `DAILY #${dayNumber}`}
+              {screen === 'welcome' ? 'DAILY IPL' : modeLabel}
             </span>
           </span>
         </button>
@@ -136,6 +142,27 @@ export function TopBar({
         )}
 
         {/* Right Zone */}
+        {screen === 'welcome' && (
+          <button
+            type="button"
+            onClick={onOpenAuth}
+            className={`inline-flex items-center gap-1.5 sm:gap-gutter-sm px-3 py-1.5 rounded font-label text-label-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+              player.mode === 'email'
+                ? 'bg-light-primary text-light-on-primary border-light-primary hover:bg-light-primary-container'
+                : 'bg-light-surface-container-lowest text-light-primary border-light-outline-variant hover:bg-light-surface-container-low'
+            }`}
+          >
+            {player.mode === 'email' ? (
+              <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <User className="w-4 h-4 shrink-0" aria-hidden="true" />
+            )}
+            <span className="max-w-[140px] truncate">
+              {player.mode === 'email' ? player.displayName : 'Sign In'}
+            </span>
+          </button>
+        )}
+
         {screen === 'quiz' && (
           <div className="flex items-center gap-2 sm:gap-gutter-md shrink-0">
             <div
@@ -160,7 +187,11 @@ export function TopBar({
               onClick={onOpenAuth}
               className="inline-flex items-center gap-1.5 sm:gap-gutter-sm px-2.5 sm:px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
             >
-              <User className="w-4 h-4 shrink-0" aria-hidden="true" />
+              {player.mode === 'email' ? (
+                <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <User className="w-4 h-4 shrink-0" aria-hidden="true" />
+              )}
               <span className="max-w-[140px] truncate">
                 {player.mode === 'email' ? player.displayName : 'Guest · Sign In'}
               </span>
@@ -170,8 +201,7 @@ export function TopBar({
 
         {screen === 'score' && (
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm whitespace-nowrap shrink-0">
-            <Mail className="w-3.5 h-3.5 text-light-primary shrink-0 hidden" aria-hidden="true" />
-            <span>DAILY #{dayNumber} · 12 AM IST</span>
+            <span>{quizMode === 'practice' ? 'PRACTICE SESSION' : `${modeLabel} · 12 AM IST`}</span>
           </div>
         )}
       </div>

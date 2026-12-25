@@ -7,6 +7,7 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 const EPOCH_IST_DAY_INDEX = Math.floor(Date.UTC(2026, 11, 24) / MS_PER_DAY);
 
 const DAILY_STORAGE_KEY = 'crease_crown_daily_state_v1';
+const BONUS_STORAGE_KEY = 'crease_crown_member_bonus_v1';
 
 export interface DailyCompletionRecord {
   dateKey: string;
@@ -162,11 +163,42 @@ export function saveDailyCompletion(
   return nextState;
 }
 
+export function loadBonusDailyRecord(
+  todayDateKey: string = getISTDateKey()
+): DailyCompletionRecord | null {
+  try {
+    const raw = localStorage.getItem(BONUS_STORAGE_KEY);
+    if (!raw) return null;
+    const history = JSON.parse(raw) as Record<string, DailyCompletionRecord>;
+    return history[todayDateKey] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveBonusDailyRecord(record: DailyCompletionRecord): DailyCompletionRecord {
+  try {
+    const raw = localStorage.getItem(BONUS_STORAGE_KEY);
+    const history = raw ? (JSON.parse(raw) as Record<string, DailyCompletionRecord>) : {};
+    history[record.dateKey] = record;
+    const keys = Object.keys(history).sort();
+    while (keys.length > 60) {
+      const oldest = keys.shift();
+      if (oldest) delete history[oldest];
+    }
+    localStorage.setItem(BONUS_STORAGE_KEY, JSON.stringify(history));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return record;
+}
+
 export function buildDailyShareText(
   dayNumber: number,
   questions: QuizQuestion[],
   answers: Record<number, AnswerRecord>,
-  dailyStreak: number
+  dailyStreak: number,
+  roundLabel: string = `Daily IPL #${dayNumber}`
 ): string {
   const correct = questions.filter((q) => answers[q.id]?.isCorrect).length;
   const grid = questions
@@ -177,9 +209,12 @@ export function buildDailyShareText(
     })
     .join('');
 
-  const streakLine = dailyStreak > 0 ? `Streak: ${dailyStreak} day${dailyStreak === 1 ? '' : 's'}` : '';
+  const streakLine =
+    dailyStreak > 0 && roundLabel.startsWith('Daily')
+      ? `Streak: ${dailyStreak} day${dailyStreak === 1 ? '' : 's'}`
+      : '';
   return [
-    `Crease & Crown · Daily IPL #${dayNumber}`,
+    `Crease & Crown · ${roundLabel}`,
     `Score: ${correct}/${questions.length}  ${grid}`,
     streakLine,
     typeof window !== 'undefined' ? window.location.origin : '',
