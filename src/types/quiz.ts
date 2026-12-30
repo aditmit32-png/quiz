@@ -1,4 +1,4 @@
-export type ScreenView = 'welcome' | 'quiz' | 'score';
+export type ScreenView = 'welcome' | 'quiz' | 'score' | 'journey' | 'grid' | 'scorecard';
 
 export type QuizMode = 'daily' | 'bonus' | 'practice';
 

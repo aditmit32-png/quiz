@@ -1,8 +1,30 @@
+import type { TeamId } from '../data/teamThemes';
 import type { PlayerSession, SavedLeaderboardEntry } from '../types/quiz';
 
 const SESSION_KEY = 'crease_crown_player_session';
 const LEADERBOARD_KEY = 'crease_crown_leaderboard';
 const SOUND_KEY = 'crease_crown_sound_enabled';
+const TEAM_KEY = 'crease_crown_favorite_team';
+
+const VALID_TEAMS: TeamId[] = ['CSK', 'MI', 'RCB', 'KKR', 'SRH', 'RR', 'DC', 'PBKS', 'GT', 'LSG'];
+
+export function loadSelectedTeam(): TeamId | null {
+  try {
+    const raw = localStorage.getItem(TEAM_KEY);
+    if (!raw) return null;
+    return VALID_TEAMS.includes(raw as TeamId) ? (raw as TeamId) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveSelectedTeam(teamId: TeamId): void {
+  try {
+    localStorage.setItem(TEAM_KEY, teamId);
+  } catch {
+    // ignore storage quota errors
+  }
+}
 
 export function loadPlayerSession(): PlayerSession {
   try {

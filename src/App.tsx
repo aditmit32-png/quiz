@@ -6,9 +6,14 @@ import {
   PRACTICE_QUESTION_COUNT,
   QUIZ_TIME_SECONDS,
 } from './data/questions';
+import { applyTeamTheme, DEFAULT_TEAM_ID, type TeamId } from './data/teamThemes';
+import { IPLGridScreen } from './components/IPLGridScreen';
 import { PlayerSessionModal, ScoreboardPreviewModal } from './components/Modals';
+import { MysteryScorecardScreen } from './components/MysteryScorecardScreen';
+import { PlayerJourneyScreen } from './components/PlayerJourneyScreen';
 import { QuizScreen } from './components/QuizScreen';
 import { ScoreScreen } from './components/ScoreScreen';
+import { TeamPickerModal } from './components/TeamPickerModal';
 import { TopBar } from './components/TopBar';
 import { WelcomeScreen } from './components/WelcomeScreen';
 import type {
@@ -38,8 +43,10 @@ import {
 } from './utils/daily';
 import {
   loadPlayerSession,
+  loadSelectedTeam,
   loadSoundEnabled,
   savePlayerSession,
+  saveSelectedTeam,
   saveSoundEnabled,
 } from './utils/storage';
 
@@ -113,6 +120,21 @@ export default function App() {
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [submitModalOpen, setSubmitModalOpen] = useState(false);
+
+  const [selectedTeam, setSelectedTeam] = useState<TeamId>(
+    () => loadSelectedTeam() ?? DEFAULT_TEAM_ID
+  );
+  const [isFirstVisitTeamPick, setIsFirstVisitTeamPick] = useState<boolean>(
+    () => loadSelectedTeam() === null
+  );
+  const [teamPickerOpen, setTeamPickerOpen] = useState<boolean>(
+    () => loadSelectedTeam() === null
+  );
+
+  // Sync CSS theme variables across the entire app whenever the favorite team changes
+  useEffect(() => {
+    applyTeamTheme(selectedTeam);
+  }, [selectedTeam]);
 
   const questionStartRef = useRef<number>(Date.now());
   const currentQuestion = deck[currentIndex];
@@ -215,7 +237,14 @@ export default function App() {
 
   // Per-question countdown timer (pauses while modal is open or after locking)
   useEffect(() => {
-    if (screen !== 'quiz' || isCurrentLocked || authModalOpen || submitModalOpen || !currentQuestion) {
+    if (
+      screen !== 'quiz' ||
+      isCurrentLocked ||
+      authModalOpen ||
+      submitModalOpen ||
+      teamPickerOpen ||
+      !currentQuestion
+    ) {
       return;
     }
 
@@ -240,6 +269,7 @@ export default function App() {
     currentQuestion,
     authModalOpen,
     submitModalOpen,
+    teamPickerOpen,
     soundEnabled,
     lockAnswer,
   ]);
@@ -339,6 +369,17 @@ export default function App() {
     });
   }
 
+  function handleSelectTeam(teamId: TeamId) {
+    setSelectedTeam(teamId);
+    saveSelectedTeam(teamId);
+  }
+
+  function handleCloseTeamPicker() {
+    saveSelectedTeam(selectedTeam);
+    setIsFirstVisitTeamPick(false);
+    setTeamPickerOpen(false);
+  }
+
   function handleNextQuestion() {
     if (currentIndex < deck.length - 1) {
       setCurrentIndex((prev) => prev + 1);
@@ -372,8 +413,10 @@ export default function App() {
         secondsLeft={secondsLeft}
         maxSeconds={QUIZ_TIME_SECONDS}
         player={player}
+        selectedTeam={selectedTeam}
         onLogoClick={() => setScreen('welcome')}
         onOpenAuth={() => setAuthModalOpen(true)}
+        onOpenTeamPicker={() => setTeamPickerOpen(true)}
       />
 
       {screen === 'welcome' && (
@@ -392,6 +435,18 @@ export default function App() {
           onViewBonusResults={handleViewBonusResults}
           onStartPractice={handleStartPractice}
           onOpenAuth={() => setAuthModalOpen(true)}
+          onOpenJourney={() => {
+            playSelectSound(soundEnabled);
+            setScreen('journey');
+          }}
+          onOpenGrid={() => {
+            playSelectSound(soundEnabled);
+            setScreen('grid');
+          }}
+          onOpenScorecard={() => {
+            playSelectSound(soundEnabled);
+            setScreen('scorecard');
+          }}
         />
       )}
 
@@ -422,6 +477,27 @@ export default function App() {
         />
       )}
 
+      {screen === 'journey' && (
+        <PlayerJourneyScreen
+          soundEnabled={soundEnabled}
+          onGoHome={() => setScreen('welcome')}
+        />
+      )}
+
+      {screen === 'grid' && (
+        <IPLGridScreen
+          soundEnabled={soundEnabled}
+          onGoHome={() => setScreen('welcome')}
+        />
+      )}
+
+      {screen === 'scorecard' && (
+        <MysteryScorecardScreen
+          soundEnabled={soundEnabled}
+          onGoHome={() => setScreen('welcome')}
+        />
+      )}
+
       <PlayerSessionModal
         open={authModalOpen}
         player={player}
@@ -441,6 +517,14 @@ export default function App() {
         totalPoints={liveScore}
         onClose={() => setSubmitModalOpen(false)}
         onFinishEarly={handleFinishEarly}
+      />
+
+      <TeamPickerModal
+        open={teamPickerOpen}
+        selectedTeam={selectedTeam}
+        isFirstVisit={isFirstVisitTeamPick}
+        onSelectTeam={handleSelectTeam}
+        onClose={handleCloseTeamPicker}
       />
     </div>
   );

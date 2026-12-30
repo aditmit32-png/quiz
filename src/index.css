@@ -127,10 +127,21 @@
 }
 
 @layer base {
+  :root {
+    --team-hero-from: rgba(0, 34, 78, 0.95);
+    --team-hero-via: rgba(0, 75, 160, 0.76);
+    --team-hero-to: rgba(0, 48, 108, 0.52);
+  }
   html {
     font-family: var(--font-body);
     background-color: var(--color-light-surface);
     color: var(--color-light-on-surface);
+    transition: background-color 220ms ease;
+  }
+  body {
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    transition: background-color 220ms ease;
   }
   button {
     cursor: pointer;

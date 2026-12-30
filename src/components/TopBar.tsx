@@ -1,5 +1,7 @@
-import { Crown, Timer, User } from 'lucide-react';
+import { Crown, Home, Timer, User } from 'lucide-react';
+import { getTeamTheme, type TeamId } from '../data/teamThemes';
 import type { AnswerRecord, PlayerSession, QuizMode, QuizQuestion, ScreenView } from '../types/quiz';
+import { TeamLogo } from './CricketBadges';
 
 interface TopBarProps {
   screen: ScreenView;
@@ -11,8 +13,10 @@ interface TopBarProps {
   secondsLeft: number;
   maxSeconds: number;
   player: PlayerSession;
+  selectedTeam: TeamId;
   onLogoClick: () => void;
   onOpenAuth: () => void;
+  onOpenTeamPicker: () => void;
 }
 
 function CricketMark({ className = 'w-5 h-5' }: { className?: string }) {
@@ -45,15 +49,25 @@ export function TopBar({
   secondsLeft,
   maxSeconds,
   player,
+  selectedTeam,
   onLogoClick,
   onOpenAuth,
+  onOpenTeamPicker,
 }: TopBarProps) {
+  const team = getTeamTheme(selectedTeam);
   const modeLabel =
-    quizMode === 'bonus'
-      ? `BONUS #${dayNumber}`
-      : quizMode === 'practice'
-        ? 'PRACTICE'
-        : `DAILY #${dayNumber}`;
+    screen === 'journey'
+      ? 'JOURNEY'
+      : screen === 'grid'
+        ? 'IPL GRID'
+        : screen === 'scorecard'
+          ? 'SCORECARD'
+          : quizMode === 'bonus'
+            ? `BONUS #${dayNumber}`
+            : quizMode === 'practice'
+              ? 'PRACTICE'
+              : `DAILY #${dayNumber}`;
+  const isSpecialMode = screen === 'journey' || screen === 'grid' || screen === 'scorecard';
   const answeredCount = Object.keys(answers).length;
   const total = questions.length;
   const formattedSeconds = String(Math.max(0, secondsLeft)).padStart(2, '0');
@@ -142,50 +156,27 @@ export function TopBar({
         )}
 
         {/* Right Zone */}
-        {screen === 'welcome' && (
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <button
             type="button"
-            onClick={onOpenAuth}
-            className={`inline-flex items-center gap-1.5 sm:gap-gutter-sm px-3 py-1.5 rounded font-label text-label-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
-              player.mode === 'email'
-                ? 'bg-light-primary text-light-on-primary border-light-primary hover:bg-light-primary-container'
-                : 'bg-light-surface-container-lowest text-light-primary border-light-outline-variant hover:bg-light-surface-container-low'
-            }`}
+            onClick={onOpenTeamPicker}
+            title={`Theme: ${team.name} (click to switch)`}
+            aria-label={`Change team theme. Current team: ${team.name}`}
+            className="min-h-[38px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm border border-light-outline-variant hover:border-light-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
           >
-            {player.mode === 'email' ? (
-              <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
-            ) : (
-              <User className="w-4 h-4 shrink-0" aria-hidden="true" />
-            )}
-            <span className="max-w-[140px] truncate">
-              {player.mode === 'email' ? player.displayName : 'Sign In'}
-            </span>
+            <TeamLogo teamId={team.id} className="w-5 h-5" />
+            <span>{team.shortName}</span>
           </button>
-        )}
 
-        {screen === 'quiz' && (
-          <div className="flex items-center gap-2 sm:gap-gutter-md shrink-0">
-            <div
-              className={`flex items-center gap-1.5 sm:gap-gutter-sm px-2.5 sm:px-3 py-1.5 rounded border transition-colors duration-150 ${
-                isUrgent
-                  ? 'bg-light-error-container border-light-error text-light-on-error-container'
-                  : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface'
-              }`}
-              aria-live="polite"
-            >
-              <Timer
-                className={`w-4 h-4 shrink-0 ${isUrgent ? 'text-light-error' : 'text-light-secondary'}`}
-                aria-hidden="true"
-              />
-              <span className="font-mono text-mono-md tabular-nums whitespace-nowrap">
-                00:{formattedSeconds}
-              </span>
-            </div>
-
+          {screen === 'welcome' && (
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex items-center gap-1.5 sm:gap-gutter-sm px-2.5 sm:px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
+              className={`min-h-[38px] sm:min-h-[40px] inline-flex items-center gap-1.5 sm:gap-gutter-sm px-3 py-1.5 rounded font-label text-label-lg border transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0 ${
+                player.mode === 'email'
+                  ? 'bg-light-primary text-light-on-primary border-light-primary hover:bg-light-primary-container'
+                  : 'bg-light-surface-container-lowest text-light-primary border-light-outline-variant hover:bg-light-surface-container-low'
+              }`}
             >
               {player.mode === 'email' ? (
                 <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -193,17 +184,64 @@ export function TopBar({
                 <User className="w-4 h-4 shrink-0" aria-hidden="true" />
               )}
               <span className="max-w-[140px] truncate">
-                {player.mode === 'email' ? player.displayName : 'Guest · Sign In'}
+                {player.mode === 'email' ? player.displayName : 'Sign In'}
               </span>
             </button>
-          </div>
-        )}
+          )}
 
-        {screen === 'score' && (
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm whitespace-nowrap shrink-0">
-            <span>{quizMode === 'practice' ? 'PRACTICE SESSION' : `${modeLabel} · 12 AM IST`}</span>
-          </div>
-        )}
+          {screen === 'quiz' && (
+            <>
+              <div
+                className={`min-h-[38px] sm:min-h-[40px] flex items-center gap-1.5 sm:gap-gutter-sm px-2.5 sm:px-3 py-1.5 rounded border transition-colors duration-150 ${
+                  isUrgent
+                    ? 'bg-light-error-container border-light-error text-light-on-error-container'
+                    : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface'
+                }`}
+                aria-live="polite"
+              >
+                <Timer
+                  className={`w-4 h-4 shrink-0 ${isUrgent ? 'text-light-error' : 'text-light-secondary'}`}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-mono-md tabular-nums whitespace-nowrap">
+                  00:{formattedSeconds}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={onOpenAuth}
+                className="hidden sm:inline-flex min-h-[40px] items-center gap-gutter-sm px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary whitespace-nowrap shrink-0"
+              >
+                {player.mode === 'email' ? (
+                  <Crown className="w-4 h-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <User className="w-4 h-4 shrink-0" aria-hidden="true" />
+                )}
+                <span className="max-w-[140px] truncate">
+                  {player.mode === 'email' ? player.displayName : 'Guest · Sign In'}
+                </span>
+              </button>
+            </>
+          )}
+
+          {isSpecialMode && (
+            <button
+              type="button"
+              onClick={onLogoClick}
+              className="min-h-[38px] sm:min-h-[40px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-150 whitespace-nowrap shrink-0"
+            >
+              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Home</span>
+            </button>
+          )}
+
+          {screen === 'score' && (
+            <div className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 px-3 py-1.5 rounded bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant font-mono text-mono-sm whitespace-nowrap shrink-0">
+              <span>{quizMode === 'practice' ? 'PRACTICE SESSION' : `${modeLabel} · 12 AM IST`}</span>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Thin Timer Progress Track during Active Quiz */}

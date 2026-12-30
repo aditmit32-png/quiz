@@ -6,9 +6,12 @@ import {
   CheckCircle2,
   Clock,
   Crown,
+  FileSpreadsheet,
   Flame,
+  Grid3X3,
   Lock,
   Play,
+  Route,
   Share2,
   Shuffle,
   Sparkles,
@@ -21,6 +24,7 @@ import {
   TOTAL_DAILY_BANK_SIZE,
   TOTAL_MEMBER_VAULT_SIZE,
 } from '../data/questions';
+import { GRID_BOARDS, MYSTERY_SCORECARDS, PLAYER_JOURNEYS } from '../data/specialModes';
 import type { AnswerRecord, EraFilter, PlayerSession, QuizQuestion } from '../types/quiz';
 import {
   buildDailyShareText,
@@ -45,6 +49,9 @@ interface WelcomeScreenProps {
   onViewBonusResults: () => void;
   onStartPractice: (era: EraFilter) => void;
   onOpenAuth: () => void;
+  onOpenJourney: () => void;
+  onOpenGrid: () => void;
+  onOpenScorecard: () => void;
 }
 
 const ERA_OPTIONS: Array<{ value: EraFilter; label: string }> = [
@@ -69,6 +76,9 @@ export function WelcomeScreen({
   onViewBonusResults,
   onStartPractice,
   onOpenAuth,
+  onOpenJourney,
+  onOpenGrid,
+  onOpenScorecard,
 }: WelcomeScreenProps) {
   const [countdown, setCountdown] = useState(() => getNextISTMidnightCountdown());
   const [copiedDaily, setCopiedDaily] = useState(false);
@@ -137,7 +147,11 @@ export function WelcomeScreen({
               fallbackLabel="Eden Gardens · Kolkata"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-t from-[#001438]/95 via-[#002465]/75 to-[#001438]/50"
+              className="absolute inset-0 transition-colors duration-300"
+              style={{
+                background:
+                  'linear-gradient(to top, var(--team-hero-from), var(--team-hero-via), var(--team-hero-to))',
+              }}
               aria-hidden="true"
             />
 
@@ -331,6 +345,107 @@ export function WelcomeScreen({
           </article>
         </section>
       </div>
+
+      {/* Separate Challenge Modes */}
+      <section className="w-full flex flex-col gap-3.5" aria-labelledby="special-modes-heading">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2
+            id="special-modes-heading"
+            className="font-headline text-headline-md text-light-on-surface leading-tight"
+          >
+            Play Separate Challenge Modes
+          </h2>
+          <span className="font-body text-body-md text-light-on-surface-variant">
+            Open to everyone · Play any time
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-gutter-lg items-stretch">
+          {/* Mode 1: Player Journey */}
+          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center shrink-0">
+                  <Route className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
+                  {PLAYER_JOURNEYS.length} timelines
+                </span>
+              </div>
+              <h3 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                Player Journey
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Trace a cricketer’s franchise moves year by year and guess who made the journey.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenJourney}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap"
+            >
+              <span>Play Journeys</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </article>
+
+          {/* Mode 2: IPL Grid */}
+          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center shrink-0">
+                  <Grid3X3 className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
+                  {GRID_BOARDS.length} boards · 3×3
+                </span>
+              </div>
+              <h3 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                IPL Grid
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Fill each cell with a player who represented both the IPL franchise and the country.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenGrid}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap"
+            >
+              <span>Play IPL Grid</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </article>
+
+          {/* Mode 3: Mystery Scorecard */}
+          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-5">
+            <div className="flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-10 h-10 rounded bg-light-surface-container text-light-primary inline-flex items-center justify-center shrink-0">
+                  <FileSpreadsheet className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant whitespace-nowrap">
+                  {MYSTERY_SCORECARDS.length} match cards
+                </span>
+              </div>
+              <h3 className="font-headline text-headline-md text-light-on-surface leading-tight">
+                Mystery Scorecard
+              </h3>
+              <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Read a real IPL match scorecard with one name hidden and identify the performer.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenScorecard}
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary font-label text-label-lg border border-light-primary hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap"
+            >
+              <span>Play Scorecards</span>
+              <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+          </article>
+        </div>
+      </section>
 
       {/* Member Vault Row: Locked Preview for Guests / Unlocked Bonus & Practice Modes for Signed-In Members */}
       <section className="w-full">
